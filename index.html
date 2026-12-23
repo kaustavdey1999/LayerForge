@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LayerForge Studio — 3D Prints, Moulds &amp; Bulk B2B Kits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Apply saved theme immediately before paint to prevent flash
+    (function () {
+      const saved = localStorage.getItem('layerforge_theme');
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            royal: '#1d4ed8',
+            cobalt: '#2563eb',
+            amberBrand: '#d97706',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Hide horizontal scrollbar for pill strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Smooth desktop sidebar width transition */
+    #desktopSidebar {
+      transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Interactive 3D Canvas cursor */
+    .canvas-3d {
+      cursor: grab;
+      touch-action: none;
+    }
+    .canvas-3d:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] dark:bg-[#0e1117] text-[#0f172a] dark:text-[#f1f5f9] font-sans antialiased overflow-x-hidden pb-20 md:pb-0 selection:bg-blue-600/20 selection:text-blue-700 dark:selection:text-blue-200">
+
+  <div class="flex min-h-screen w-full">
+
+    <!-- ==================== DESKTOP CLICK-TO-TOGGLE LEFT SIDEBAR ==================== -->
+    <aside
+      id="desktopSidebar"
+      class="hidden md:flex sticky top-0 left-0 z-30 h-screen w-[68px] bg-white dark:bg-[#12161f] border-r border-[#e2e8f0] dark:border-[#1e293b] flex-col justify-between shrink-0 overflow-hidden select-none"
+    >
+      <div class="flex-1 flex flex-col overflow-y-auto no-scrollbar">
+        <!-- Sidebar Top Toggle Row -->
+        <div class="h-16 px-3 flex items-center justify-between border-b border-[#e2e8f0] dark:border-[#1e293b] shrink-0">
+          <button
+            onclick="toggleDesktopSidebar()"
+            title="Expand or collapse sidebar"
+            aria-label="Toggle sidebar"
+            class="w-10 h-10 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white flex items-center justify-center shrink-0 shadow-sm transition-colors"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+              <path d="M3 7l9 5 9-5M12 12v10"/>
+            </svg>
+          </button>
+
+          <div class="sidebar-text hidden flex-1 pl-2.5 min-w-0">
+            <p class="text-xs font-extrabold tracking-wider text-[#0f172a] dark:text-white truncate">LAYERFORGE</p>
+            <p class="text-[10px] font-medium text-blue-700 dark:text-blue-400 truncate">Studio Direct</p>
+          </div>
+
+          <button
+            onclick="toggleDesktopSidebar()"
+            title="Collapse sidebar"
+            aria-label="Collapse sidebar"
+            class="sidebar-text hidden p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#1e293b] transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mode Switcher Shortcut in Sidebar -->
+        <div class="px-2.5 pt-3 pb-1 space-y-1">
+          <button
+            onclick="switchMode('b2c')"
+            id="sideModeB2C"
+            title="Shop B2C Store"
+            class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M3 9l2-5h14l2 5M3 9h18v11a1 1 0 01-1 1H4a1 1 0 01-1-1V9z"/>
+              <path d="M9 14a3 3 0 006 0"/>
+            </svg>
+            <span class="sidebar-text hidden truncate">Shop B2C</span>
+          </button>
+
+          <button
+            onclick="switchMode('b2b')"
+            id="sideModeB2B"
+            title="Business & Bulk B2B"
+            class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors"
+          >
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M7 8h4M7 12h10M7 16h6"/>
+            </svg>
+            <span class="sidebar-text hidden truncate">Business &amp; B2B</span>
+          </button>
+        </div>
+
+        <div class="mx-3 my-2 border-t border-[#e2e8f0] dark:border-[#1e293b]"></div>
+
+        <!-- Dynamic Sidebar Categories (Populated by JS for B2C or B2B) -->
+        <div id="sidebarCategoryList" class="px-2.5 pb-4 space-y-1">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-[#e2e8f0] dark:border-[#1e293b] flex items-center justify-center">
+        <button
+          onclick="toggleDesktopSidebar()"
+          title="Expand / Collapse Menu"
+          class="w-full flex items-center justify-center gap-2 py-2 rounded-xl bg-slate-100 dark:bg-[#161b24] hover:bg-slate-200 dark:hover:bg-[#1e293b] text-slate-600 dark:text-slate-300 text-xs font-semibold transition-colors"
+        >
+          <svg id="sidebarExpandIcon" class="w-4 h-4 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+          <span class="sidebar-text hidden truncate">Collapse Rail</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP HEADER BAR -->
+      <header class="sticky top-0 z-20 bg-white/95 dark:bg-[#0e1117]/95 backdrop-blur-md border-b border-[#e2e8f0] dark:border-[#1e293b] px-3 sm:px-6 py-2.5">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
+
+          <!-- Brand Logo (Mobile + Desktop) -->
+          <a href="#" onclick="resetToHome(); return false;" class="flex items-center gap-2 shrink-0">
+            <div class="md:hidden w-8 h-8 rounded-lg bg-[#1d4ed8] text-white flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight text-[#0f172a] dark:text-white">LayerForge</span>
+              <span class="hidden sm:inline-block ml-1 text-xs font-semibold text-[#1d4ed8] dark:text-blue-400">Studio</span>
+            </div>
+          </a>
+
+          <!-- PROMINENT B2C vs B2B SEGMENTED SWITCHER -->
+          <div class="flex items-center p-1 rounded-full bg-slate-100 dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b] shrink-0">
+            <button
+              id="btnModeB2C"
+              onclick="switchMode('b2c')"
+              class="px-3 sm:px-4 py-1.5 rounded-full text-xs font-bold transition-all"
+            >
+              Shop B2C
+            </button>
+            <button
+              id="btnModeB2B"
+              onclick="switchMode('b2b')"
+              class="px-3 sm:px-4 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5"
+            >
+              <span>Business &amp; Bulk B2B</span>
+            </button>
+          </div>
+
+          <!-- Search Bar (Flex-1 on desktop, full width second row on very small screens) -->
+          <div class="order-last sm:order-none w-full sm:w-auto sm:flex-1 max-w-md">
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search moulds, kits, wedding cards..."
+                oninput="handleSearch(this.value)"
+                class="w-full h-9 pl-10 pr-4 rounded-full bg-slate-100 dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm text-[#0f172a] dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#2563eb] transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Right Controls: Dark/Light Toggle + Cart Button -->
+          <div class="flex items-center gap-2 shrink-0">
+            <!-- Dark / Light Mode Toggle -->
+            <button
+              id="themeToggleBtn"
+              onclick="toggleTheme()"
+              title="Switch Light / Dark Mode"
+              aria-label="Switch Light or Dark Mode"
+              class="h-9 px-3 rounded-full bg-slate-100 dark:bg-[#161b24] hover:bg-slate-200 dark:hover:bg-[#1e293b] border border-[#e2e8f0] dark:border-[#1e293b] text-slate-700 dark:text-slate-200 flex items-center gap-1.5 text-xs font-semibold transition-colors"
+            >
+              <!-- Moon icon (shown in light mode) -->
+              <svg id="iconMoon" class="w-4 h-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+              </svg>
+              <!-- Sun icon (shown in dark mode) -->
+              <svg id="iconSun" class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+              </svg>
+              <span class="hidden lg:inline dark:hidden">Dark</span>
+              <span class="hidden lg:dark:inline">Light</span>
+            </button>
+
+            <!-- Cart Button -->
+            <button
+              onclick="toggleCartDrawer(true)"
+              title="Open Cart"
+              class="relative h-9 px-3.5 rounded-full bg-[#1d4ed8] hover:bg-[#2563eb] text-white flex items-center gap-1.5 text-xs font-bold shadow-sm transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+              </svg>
+              <span class="hidden sm:inline">Cart</span>
+              <span id="cartBadge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#d97706] text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- COMPACT STATIC HERO BANNER + SLIM TRUST STRIP -->
+      <section class="px-3 sm:px-6 pt-4 pb-2 max-w-[1440px] w-full mx-auto space-y-3">
+        <div id="heroBanner" class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb] text-white p-5 sm:p-6 shadow-sm">
+          <!-- Lightweight decorative SVG geometry -->
+          <svg class="absolute right-2 top-0 h-full w-64 opacity-20 pointer-events-none" viewBox="0 0 240 160" fill="none">
+            <polygon points="150,15 215,52 215,122 150,155 85,122 85,52" stroke="#ffffff" stroke-width="1.5"/>
+            <path d="M85 52L150 88L215 52M150 88V155" stroke="#ffffff" stroke-width="1"/>
+            <circle cx="50" cy="40" r="24" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="4 4"/>
+          </svg>
+
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="max-w-2xl space-y-1.5">
+              <span id="heroBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold text-blue-50">
+                Direct-to-Maker Store · Low-Data 3D Preview
+              </span>
+              <h1 id="heroTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+                Precision 3D-Printed Moulds, Desk Organisers &amp; Cosplay Kits
+              </h1>
+              <p id="heroDesc" class="text-xs sm:text-sm text-blue-100/90 leading-relaxed">
+                Fast mobile browsing with click-to-load 3D previews. Look for the amber <strong class="text-amber-300">Bargain</strong> tag on select studio-direct items to name your own price.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="heroPrimaryCta" onclick="handleHeroPrimaryCta()" class="px-4 py-2.5 rounded-xl bg-white text-[#1d4ed8] hover:bg-blue-50 text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap">
+                Explore Bargains
+              </button>
+              <button id="heroSecondaryCta" onclick="switchMode(currentMode === 'b2c' ? 'b2b' : 'b2c')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+                Switch to B2B Bulk
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slim Trust Strip -->
+        <div class="rounded-xl bg-white dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b] px-4 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-5 gap-y-1.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300">
+          <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#1d4ed8]"></span> Made in India
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#d97706]"></span> UPI &amp; Cards via Razorpay
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#1d4ed8]"></span> Ships in 48 hrs
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#d97706]"></span> Low-Data 3D Preview (0 KB until tap)
+          </span>
+        </div>
+      </section>
+
+      <!-- HORIZONTAL CATEGORY PILL STRIP -->
+      <div class="sticky top-[57px] z-10 bg-[#f8fafc]/95 dark:bg-[#0e1117]/95 backdrop-blur-sm border-b border-[#e2e8f0]/80 dark:border-[#1e293b]/80 px-3 sm:px-6 py-2.5">
+        <div id="pillStrip" class="max-w-[1440px] mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <!-- Pills rendered by JS -->
+        </div>
+      </div>
+
+      <!-- MAIN CATALOGUE GRID -->
+      <main class="flex-1 px-3 sm:px-6 py-5 max-w-[1440px] w-full mx-auto space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 id="catalogHeading" class="text-base sm:text-lg font-extrabold text-[#0f172a] dark:text-white">Entire Catalogue</h2>
+            <p id="catalogSub" class="text-xs text-slate-500 dark:text-slate-400">Tap any item for full specs &amp; click-to-load 3D preview</p>
+          </div>
+          <span id="itemCount" class="px-2.5 py-1 rounded-full bg-slate-200/70 dark:bg-[#161b24] text-[11px] font-semibold text-slate-700 dark:text-slate-300 shrink-0">8 items</span>
+        </div>
+
+        <!-- Product / B2B Grid -->
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <!-- Cards rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden py-14 text-center rounded-2xl bg-white dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b]">
+          <p class="text-sm font-medium text-slate-600 dark:text-slate-400">No items match your current filter or search.</p>
+          <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-[#1d4ed8] text-white text-xs font-bold hover:bg-[#2563eb] transition-colors">
+            Reset Filters
+          </button>
+        </div>
+      </main>
+
+      <!-- Lightweight Footer -->
+      <footer class="mt-6 border-t border-[#e2e8f0] dark:border-[#1e293b] px-4 sm:px-6 py-5 text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+          <p>© 2026 LayerForge Studio · Direct B2C &amp; Institutional B2B 3D Manufacturing</p>
+          <p>Zero-bloat mobile design · All 3D meshes load strictly on demand</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR (< 768px) ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#12161f]/95 backdrop-blur-md border-t border-[#e2e8f0] dark:border-[#1e293b] px-2 py-1.5 grid grid-cols-4 gap-1">
+    <button onclick="switchMode('b2c')" id="mobNavB2C" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l2-5h14l2 5M3 9h18v11a1 1 0 01-1 1H4a1 1 0 01-1-1V9z"/></svg>
+      Shop B2C
+    </button>
+    <button onclick="switchMode('b2b')" id="mobNavB2B" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4M7 12h10"/></svg>
+      B2B Bulk
+    </button>
+    <button onclick="openBargainFilter()" id="mobNavBargain" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#d97706]">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg>
+      Bargains
+    </button>
+    <button onclick="toggleCartDrawer(true)" class="relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-slate-600 dark:text-slate-300">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+      Cart
+      <span id="mobCartBadge" class="absolute top-0.5 right-4 min-w-[16px] h-4 px-1 rounded-full bg-[#1d4ed8] text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
+    </button>
+  </nav>
+
+  <!-- ==================== PRODUCT DETAIL VIEW MODAL (WITH SPECS & CLICK-TO-LOAD 3D) ==================== -->
+  <div id="pdpModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b] shadow-2xl flex flex-col">
+      <!-- Header -->
+      <div class="px-5 py-3.5 border-b border-[#e2e8f0] dark:border-[#1e293b] flex items-center justify-between gap-3 sticky top-0 bg-white/95 dark:bg-[#161b24]/95 backdrop-blur-sm z-10">
+        <div class="min-w-0">
+          <span id="pdpCategory" class="text-[11px] font-bold uppercase tracking-wider text-[#1d4ed8] dark:text-blue-400">Category</span>
+          <h3 id="pdpTitle" class="text-base sm:text-lg font-extrabold text-[#0f172a] dark:text-white truncate">Product Name</h3>
+        </div>
+        <button onclick="closePdpModal()" aria-label="Close product details" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#1e293b]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Left: Visual / Click-to-Load 3D Tabs -->
+        <div class="space-y-2.5">
+          <div class="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b]">
+            <button id="tabPhotoBtn" onclick="setPdpTab('photo')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors">Studio Preview</button>
+            <button id="tab3DBtn" onclick="setPdpTab('3d')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1">
+              <span>View in 3D</span>
+              <span id="pdpFileSizeBadge" class="text-[10px] opacity-80">· 240 KB</span>
+            </button>
+          </div>
+
+          <!-- Studio SVG Preview Container -->
+          <div id="pdpPhotoPane" class="relative aspect-square rounded-2xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] flex items-center justify-center overflow-hidden">
+            <div id="pdpSvgContainer" class="scale-125"></div>
+            <button onclick="setPdpTab('3d')" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-[11px] font-bold shadow-md flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+              <span id="pdpLoad3DText">Load 3D · 240 KB</span>
+            </button>
+          </div>
+
+          <!-- Interactive 3D Canvas Container (Hidden until clicked) -->
+          <div id="pdp3DPane" class="hidden relative aspect-square rounded-2xl bg-[#0e1117] border border-[#1e293b] overflow-hidden">
+            <canvas id="pdpCanvas3D" class="canvas-3d w-full h-full block"></canvas>
+
+            <!-- Progress Loader -->
+            <div id="pdp3DLoader" class="absolute inset-0 bg-[#0e1117]/95 flex flex-col items-center justify-center px-8 gap-2.5">
+              <p id="pdpLoaderText" class="text-xs font-semibold text-blue-200">Fetching compressed mesh (240 KB)...</p>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="pdpProgressBar" class="h-full bg-[#2563eb] w-0 transition-all duration-150"></div>
+              </div>
+            </div>
+
+            <!-- 3D Controls -->
+            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/85 border border-slate-700 text-[10px] text-slate-300 pointer-events-none">
+              Drag to rotate 360°
+            </span>
+            <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1">
+              <button onclick="zoom3D(0.15)" class="w-7 h-7 rounded-full bg-slate-900/90 hover:bg-[#1d4ed8] border border-slate-700 text-xs font-bold text-white">+</button>
+              <button onclick="zoom3D(-0.15)" class="w-7 h-7 rounded-full bg-slate-900/90 hover:bg-[#1d4ed8] border border-slate-700 text-xs font-bold text-white">−</button>
+              <button id="pdpWireframeBtn" onclick="toggleWireframe()" class="px-2.5 h-7 rounded-full bg-slate-900/90 hover:bg-[#1d4ed8] border border-slate-700 text-[10px] font-semibold text-white">Wireframe</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Specs, Pricing, Bargain & Add to Cart -->
+        <div class="flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <!-- Price Block -->
+            <div id="pdpPriceBlock" class="flex items-baseline gap-2.5 flex-wrap">
+              <!-- Populated by JS -->
+            </div>
+
+            <p id="pdpDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+            <!-- Technical Specs Grid -->
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b]">
+                <span class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Dimensions</span>
+                <span id="pdpDims" class="text-xs font-bold text-[#0f172a] dark:text-white">—</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b]">
+                <span class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Material</span>
+                <span id="pdpMaterial" class="text-xs font-bold text-[#0f172a] dark:text-white">—</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b]">
+                <span class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Weight</span>
+                <span id="pdpWeight" class="text-xs font-bold text-[#0f172a] dark:text-white">—</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b]">
+                <span class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Dispatch</span>
+                <span id="pdpDispatch" class="text-xs font-bold text-[#0f172a] dark:text-white">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-2 pt-2 border-t border-[#e2e8f0] dark:border-[#1e293b]">
+            <button id="pdpAddCartBtn" class="w-full py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-sm font-bold shadow-sm transition-colors">
+              Add to Cart
+            </button>
+            <button id="pdpBargainBtn" class="hidden w-full py-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 border border-amber-400/60 text-[#d97706] dark:text-amber-400 text-xs sm:text-sm font-bold transition-colors">
+              Bargain — Name Your Price
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE BARGAIN NEGOTIATION MODAL ==================== -->
+  <div id="bargainModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#161b24] border border-amber-400/50 dark:border-amber-500/40 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#d97706] to-amber-600 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-100">Private Studio Bargain</span>
+          <h3 id="bargainTitle" class="text-base font-extrabold truncate">Product Name</h3>
+        </div>
+        <button onclick="closeBargainModal()" aria-label="Close bargain modal" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b]">
+          <div>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Listed Price</span>
+            <span id="bargainListedPrice" class="text-lg font-extrabold text-[#0f172a] dark:text-white">₹0</span>
+          </div>
+          <span id="bargainAttemptsBadge" class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/15 text-[#d97706] dark:text-amber-400 text-[11px] font-bold">
+            3 attempts left
+          </span>
+        </div>
+
+        <p class="text-xs text-slate-600 dark:text-slate-300">
+          This item is open for a private bargain directly from our studio. Name your price in ₹:
+        </p>
+
+        <!-- Quick Offer Chips -->
+        <div id="bargainChips" class="flex flex-wrap gap-2"></div>
+
+        <!-- Offer Input Form -->
+        <form id="bargainForm" onsubmit="submitBargainOffer(event)" class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">₹</span>
+            <input
+              id="bargainInput"
+              type="number"
+              min="1"
+              required
+              placeholder="Enter your offer"
+              class="w-full h-11 pl-8 pr-3 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] text-sm font-bold text-[#0f172a] dark:text-white focus:outline-none focus:border-[#d97706]"
+            />
+          </div>
+          <button id="bargainSubmitBtn" type="submit" class="h-11 px-5 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold transition-colors shrink-0">
+            Make Offer
+          </button>
+        </form>
+
+        <!-- Negotiation Feedback Box -->
+        <div id="bargainFeedback" class="hidden p-3.5 rounded-xl text-xs space-y-2.5">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== B2B BULK QUOTE REQUEST MODAL ==================== -->
+  <div id="b2bQuoteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b] shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-[#1e3a8a] text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-blue-200">B2B Bulk &amp; Institutional Quote</span>
+          <h3 id="quoteProductTitle" class="text-base font-extrabold truncate">B2B Offering</h3>
+        </div>
+        <button onclick="closeB2BQuoteModal()" aria-label="Close quote modal" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="submitB2BQuote(event)" class="p-5 space-y-3.5">
+        <!-- Quantity & Instant Estimate -->
+        <div class="p-3.5 rounded-xl bg-blue-50 dark:bg-[#0e1117] border border-blue-200 dark:border-[#1e293b] flex items-center justify-between gap-3">
+          <div>
+            <label for="quoteQty" class="text-[11px] font-bold text-slate-600 dark:text-slate-300 block">Order Quantity (<span id="quoteMoqText">MOQ 25</span>)</label>
+            <input
+              id="quoteQty"
+              type="number"
+              min="1"
+              oninput="updateQuoteEstimate()"
+              class="mt-1 w-28 h-9 px-3 rounded-lg bg-white dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b] text-sm font-extrabold text-[#0f172a] dark:text-white focus:outline-none focus:border-[#2563eb]"
+            />
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Instant Estimated Total</span>
+            <span id="quoteEstimateRange" class="text-base sm:text-lg font-extrabold text-[#1d4ed8] dark:text-blue-400">₹0</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">Company / School / Builder Name</label>
+            <input id="quoteOrg" type="text" required placeholder="e.g., Horizon Builders / DPS" class="w-full h-10 px-3 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">Phone / WhatsApp Number</label>
+            <input id="quotePhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full h-10 px-3 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">Project Notes (Scale, Logo, Delivery Date)</label>
+          <textarea id="quoteNotes" rows="2" placeholder="Optional: Mention required scale, custom monogram, or target event date..." class="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-sm font-bold shadow-sm transition-colors">
+          Submit Bulk Quote Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT CART & CHECKOUT DRAWER ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 bg-slate-950/65 z-50 hidden backdrop-blur-xs" onclick="toggleCartDrawer(false)"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white dark:bg-[#12161f] border-l border-[#e2e8f0] dark:border-[#1e293b] flex flex-col justify-between translate-x-full transition-transform duration-250 shadow-2xl">
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-[#e2e8f0] dark:border-[#1e293b] flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <h3 id="cartDrawerTitle" class="text-base font-extrabold text-[#0f172a] dark:text-white">Your Cart</h3>
+        <span id="cartSavingsPill" class="hidden px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/15 text-[#d97706] dark:text-amber-400 text-[10px] font-bold"></span>
+      </div>
+      <button onclick="toggleCartDrawer(false)" aria-label="Close cart" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#1e293b]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- STEP 1: CART ITEMS + PINCODE ESTIMATOR -->
+    <div id="cartStepView" class="flex-1 flex flex-col min-h-0">
+      <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Pincode Delivery Estimator -->
+      <div class="px-4 py-3 border-t border-[#e2e8f0] dark:border-[#1e293b] bg-slate-50 dark:bg-[#0e1117]/70 space-y-2">
+        <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300 block">Check Indian Pincode Delivery</label>
+        <div class="flex items-center gap-2">
+          <input
+            id="pincodeInput"
+            type="text"
+            maxlength="6"
+            placeholder="Enter 6-digit pincode (e.g. 700141)"
+            class="flex-1 h-9 px-3 rounded-lg bg-white dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b] text-xs font-semibold focus:outline-none focus:border-[#2563eb]"
+          />
+          <button onclick="checkPincode()" class="h-9 px-3.5 rounded-lg bg-slate-800 dark:bg-[#1e293b] hover:bg-[#1d4ed8] text-white text-xs font-bold transition-colors">
+            Check
+          </button>
+        </div>
+        <p id="pincodeResult" class="text-[11px] text-slate-500 dark:text-slate-400 hidden"></p>
+      </div>
+
+      <!-- Subtotal & Proceed -->
+      <div class="p-4 border-t border-[#e2e8f0] dark:border-[#1e293b] bg-white dark:bg-[#12161f] space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-500 dark:text-slate-400 font-medium">Subtotal</span>
+          <span id="cartSubtotal" class="text-base font-extrabold text-[#0f172a] dark:text-white">₹0</span>
+        </div>
+        <button onclick="goToCheckoutStep()" class="w-full py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white font-bold text-sm shadow-sm transition-colors">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: CHECKOUT FORM (UPI / RAZORPAY MOCK) -->
+    <form id="checkoutStepView" onsubmit="confirmOrder(event)" class="hidden flex-1 flex-col justify-between min-h-0">
+      <div class="flex-1 overflow-y-auto p-4 space-y-3.5">
+        <button type="button" onclick="backToCartStep()" class="text-xs font-bold text-[#1d4ed8] dark:text-blue-400 hover:underline flex items-center gap-1">
+          ← Back to Cart
+        </button>
+
+        <div>
+          <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">Full Name</label>
+          <input id="chkName" type="text" required placeholder="Your full name" class="w-full h-10 px-3 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">Phone Number (WhatsApp updates)</label>
+          <input id="chkPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full h-10 px-3 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">Shipping Address &amp; Pincode</label>
+          <textarea id="chkAddress" rows="2" required placeholder="House/Flat, Street, City, State, 6-digit Pincode" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]"></textarea>
+        </div>
+
+        <div class="p-3 rounded-xl bg-blue-50 dark:bg-[#161b24] border border-blue-200 dark:border-[#1e293b] space-y-1">
+          <p class="text-xs font-bold text-[#1d4ed8] dark:text-blue-400">Payment Method: Razorpay (UPI / Cards / Netbanking)</p>
+          <p class="text-[11px] text-slate-600 dark:text-slate-400">Demo checkout mode — no real charge will be made.</p>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-[#e2e8f0] dark:border-[#1e293b] space-y-2.5">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-500 dark:text-slate-400">Total Payable</span>
+          <span id="checkoutTotal" class="text-base font-extrabold text-[#0f172a] dark:text-white">₹0</span>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white font-bold text-sm shadow-sm transition-colors">
+          Pay via UPI / Razorpay (Demo)
+        </button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- NON-BLOCKING TOAST -->
+  <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200 whitespace-nowrap max-w-[92vw] truncate"></div>
+
+  <script>
+    // ==================== DATA: B2C PRODUCTS ====================
+    const b2cCategories = [
+      'Entire Catalogue',
+      'Candle & Soap Moulds',
+      'Desktop Organisers',
+      'Figurines',
+      'Cosplay Help',
+      'Solutions',
+      'Bargain Eligible'
+    ];
+
+    const b2cProducts = [
+      {
+        id: 'b2c-1',
+        name: 'Peony Wax Flower Embed Mould',
+        category: 'Candle & Soap Moulds',
+        price: 349,
+        bargainEnabled: true,
+        minBargainPrice: 269,
+        dims: '65 × 65 × 28 mm',
+        material: 'Silicone-Ready PLA+',
+        weight: '48 g',
+        dispatch: 'Ships in 24 hrs',
+        fileSizeKB: 210,
+        shape: 'octa',
+        motif: 'flower',
+        desc: 'Crisp multi-petal peony master mould engineered for clean wax flower embeds and artisan candle toppers.'
+      },
+      {
+        id: 'b2c-2',
+        name: 'Ribbed Pillar Candle Mould',
+        category: 'Candle & Soap Moulds',
+        price: 499,
+        bargainEnabled: false,
+        minBargainPrice: null,
+        dims: '70 × 70 × 110 mm',
+        material: 'High-Temp PETG',
+        weight: '112 g',
+        dispatch: 'Ships in 48 hrs',
+        fileSizeKB: 245,
+        shape: 'prism',
+        motif: 'pillar',
+        desc: 'Two-part split-shell ribbed pillar mould with alignment pins for effortless demoulding of soy or paraffin wax.'
+      },
+      {
+        id: 'b2c-3',
+        name: 'Botanical Oval Soap Bar Mould',
+        category: 'Candle & Soap Moulds',
+        price: 399,
+        bargainEnabled: true,
+        minBargainPrice: 310,
+        dims: '85 × 55 × 32 mm',
+        material: 'Silicone-Ready PLA+',
+        weight: '62 g',
+        dispatch: 'Ships in 24 hrs',
+        fileSizeKB: 195,
+        shape: 'box',
+        motif: 'oval',
+        desc: 'Ergonomic oval cavity with sharp recessed botanical leaf relief for cold-process and melt-and-pour soap makers.'
+      },
+      {
+        id: 'b2c-4',
+        name: 'Modular Gridfinity Desk Tray Set',
+        category: 'Desktop Organisers',
+        price: 649,
+        bargainEnabled: true,
+        minBargainPrice: 499,
+        dims: '168 × 126 × 42 mm',
+        material: 'Matte Charcoal PLA+',
+        weight: '185 g',
+        dispatch: 'Ships in 48 hrs',
+        fileSizeKB: 280,
+        shape: 'box',
+        motif: 'grid',
+        desc: '4×3 magnetic-ready modular baseplate with 4 snap-in bins for SD cards, pens, USB drives, and daily desk tools.'
+      },
+      {
+        id: 'b2c-5',
+        name: 'Articulated Mecha Desk Figurine',
+        category: 'Figurines',
+        price: 799,
+        bargainEnabled: false,
+        minBargainPrice: null,
+        dims: '95 × 65 × 145 mm',
+        material: 'Dual-Tone PLA+',
+        weight: '130 g',
+        dispatch: 'Ships in 48 hrs',
+        fileSizeKB: 340,
+        shape: 'octa',
+        motif: 'figurine',
+        desc: 'Print-in-place poseable mecha collectible with 14 articulated joints and a weighted display stand.'
+      },
+      {
+        id: 'b2c-6',
+        name: 'Cyberpunk Visor Cosplay Kit',
+        category: 'Cosplay Help',
+        price: 1299,
+        bargainEnabled: true,
+        minBargainPrice: 999,
+        dims: '195 × 140 × 85 mm',
+        material: 'Sandable ABS / PLA+',
+        weight: '220 g',
+        dispatch: 'Ships in 72 hrs',
+        fileSizeKB: 390,
+        shape: 'prism',
+        motif: 'shield',
+        desc: 'Convention-ready raw 3D-printed cyberpunk visor shell with side ear-caps and internal LED channel routing.'
+      },
+      {
+        id: 'b2c-7',
+        name: 'Under-Desk Cable & Headphone Clip',
+        category: 'Solutions',
+        price: 249,
+        bargainEnabled: false,
+        minBargainPrice: null,
+        dims: 'Fits 12–45 mm desk',
+        material: 'Reinforced PETG',
+        weight: '54 g',
+        dispatch: 'Ships in 24 hrs',
+        fileSizeKB: 160,
+        shape: 'box',
+        motif: 'clamp',
+        desc: 'Heavy-duty screw-clamp headphone hanger with dual side cable routing slots to keep desks clutter-free.'
+      },
+      {
+        id: 'b2c-8',
+        name: 'Geometric Succulent Planter Mould',
+        category: 'Candle & Soap Moulds',
+        price: 449,
+        bargainEnabled: true,
+        minBargainPrice: 349,
+        dims: '90 × 90 × 78 mm',
+        material: 'Heavy-Wall PETG',
+        weight: '140 g',
+        dispatch: 'Ships in 48 hrs',
+        fileSizeKB: 230,
+        shape: 'octa',
+        motif: 'hex',
+        desc: 'Reusable faceted planter mould suitable for concrete, jesmonite, or plaster of paris tabletop planters.'
+      }
+    ];
+
+    // ==================== DATA: B2B BULK OFFERINGS ====================
+    const b2bCategories = [
+      'All B2B',
+      'Architectural Models',
+      'School Inventor Kits',
+      'POP Paint Kits',
+      '3D Wedding Cards',
+      'Wholesale Moulds'
+    ];
+
+    const b2bOfferings = [
+      {
+        id: 'b2b-1',
+        name: 'Scaled-Up Architectural Building Models',
+        category: 'Architectural Models',
+        audience: 'For Builders, Architects & Infra Firms',
+        moq: 1,
+        moqLabel: '1 Project',
+        unitPrice: 8500,
+        priceDisplay: 'Starting ₹8,500 / project',
+        samplePrice: 1499,
+        leadTime: '7–14 Days',
+        fileSizeKB: 420,
+        shape: 'prism',
+        motif: 'building',
+        desc: 'High-precision 1:50 to 1:200 scaled architectural models with multi-part assembly, removable floor plates, and presentation base.'
+      },
+      {
+        id: 'b2b-2',
+        name: 'School STEM & Inventor Curiosity Kits',
+        category: 'School Inventor Kits',
+        audience: 'For Schools, STEM Labs & Workshops',
+        moq: 25,
+        moqLabel: '25 Kits',
+        unitPrice: 320,
+        priceDisplay: '₹320 / kit (Tiered)',
+        samplePrice: 399,
+        leadTime: '5–7 Days',
+        fileSizeKB: 275,
+        shape: 'box',
+        motif: 'gears',
+        desc: 'Hands-on mechanical gears, pulleys, levers, and snap-fit 3D printed parts with a printed curiosity activity guide for students.'
+      },
+      {
+        id: 'b2b-3',
+        name: 'Plaster of Paris (POP) Paint-Your-Own Figurine Kit',
+        category: 'POP Paint Kits',
+        audience: 'For Schools, Art Workshops & Return Gifts',
+        moq: 30,
+        moqLabel: '30 Kits',
+        unitPrice: 145,
+        priceDisplay: '₹145 / kit (Bulk)',
+        samplePrice: 199,
+        leadTime: '4–6 Days',
+        fileSizeKB: 220,
+        shape: 'octa',
+        motif: 'paint',
+        desc: 'Cast POP figurines made from our custom 3D moulds, packed with 6 acrylic paint colours, brush, and a take-home gift box.'
+      },
+      {
+        id: 'b2b-4',
+        name: 'Bulk 3D Printed Wedding Invitation Cards',
+        category: '3D Wedding Cards',
+        audience: 'For Weddings & Luxury Event Planners',
+        moq: 100,
+        moqLabel: '100 Cards',
+        unitPrice: 85,
+        priceDisplay: '₹85 / card (MOQ 100)',
+        samplePrice: 149,
+        leadTime: '5–10 Days',
+        fileSizeKB: 185,
+        shape: 'box',
+        motif: 'card',
+        desc: 'Custom embossed & layered 3D-printed wedding invitation cards featuring couple monograms, tactile motifs, and metallic accents.'
+      },
+      {
+        id: 'b2b-5',
+        name: 'Commercial Candle & Soap Mould Wholesale Packs',
+        category: 'Wholesale Moulds',
+        audience: 'For D2C Candle & Soap Brands',
+        moq: 15,
+        moqLabel: '15 Moulds',
+        unitPrice: 240,
+        priceDisplay: '₹240 / mould (MOQ 15)',
+        samplePrice: 349,
+        leadTime: '4–6 Days',
+        fileSizeKB: 215,
+        shape: 'octa',
+        motif: 'flower',
+        desc: 'High-durability commercial master moulds built for repeat silicone casting or direct batch production with custom logo embossing.'
+      }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    let currentMode = 'b2c'; // 'b2c' | 'b2b'
+    let activeCategory = 'Entire Catalogue';
+    let searchQuery = '';
+    let desktopSidebarExpanded = false;
+
+    // Bargain state: unlocked prices & attempts per product
+    let unlockedBargains = JSON.parse(localStorage.getItem('layerforge_bargains') || '{}'); // { [productId]: discountedPrice }
+    let bargainAttempts = {}; // { [productId]: count }
+    let activeBargainProduct = null;
+
+    // Cart state
+    let cart = JSON.parse(localStorage.getItem('layerforge_cart') || '[]');
+    let activeQuoteItem = null;
+    let activePdpProduct = null;
+    let toastTimer = null;
+
+    // ==================== THEME TOGGLE ====================
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('layerforge_theme', isDark ? 'dark' : 'light');
+    }
+
+    // ==================== SIDEBAR TOGGLE ====================
+    function toggleDesktopSidebar() {
+      desktopSidebarExpanded = !desktopSidebarExpanded;
+      const sb = document.getElementById('desktopSidebar');
+      const icon = document.getElementById('sidebarExpandIcon');
+      sb.classList.toggle('w-[68px]', !desktopSidebarExpanded);
+      sb.classList.toggle('w-[232px]', desktopSidebarExpanded);
+      document.querySelectorAll('.sidebar-text').forEach(el => {
+        el.classList.toggle('hidden', !desktopSidebarExpanded);
+      });
+      if (icon) icon.classList.toggle('rotate-180', desktopSidebarExpanded);
+    }
+
+    // ==================== MODE SWITCH (B2C vs B2B) ====================
+    function switchMode(mode) {
+      currentMode = mode;
+      activeCategory = mode === 'b2c' ? 'Entire Catalogue' : 'All B2B';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      updateModeUI();
+      renderSidebarCategories();
+      renderPills();
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetToHome() {
+      switchMode('b2c');
+    }
+
+    function openBargainFilter() {
+      currentMode = 'b2c';
+      activeCategory = 'Bargain Eligible';
+      updateModeUI();
+      renderSidebarCategories();
+      renderPills();
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleHeroPrimaryCta() {
+      if (currentMode === 'b2c') {
+        openBargainFilter();
+      } else {
+        openB2BQuoteModal(b2bOfferings[0].id);
+      }
+    }
+
+    function updateModeUI() {
+      const isB2C = currentMode === 'b2c';
+
+      // Top segmented switcher
+      const btnB2C = document.getElementById('btnModeB2C');
+      const btnB2B = document.getElementById('btnModeB2B');
+      btnB2C.className = isB2C
+        ? 'px-3 sm:px-4 py-1.5 rounded-full text-xs font-bold bg-[#1d4ed8] text-white shadow-sm transition-all'
+        : 'px-3 sm:px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white transition-all';
+      btnB2B.className = !isB2C
+        ? 'px-3 sm:px-4 py-1.5 rounded-full text-xs font-bold bg-[#d97706] text-white shadow-sm transition-all flex items-center gap-1.5'
+        : 'px-3 sm:px-4 py-1.5 rounded-full text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white transition-all flex items-center gap-1.5';
+
+      // Sidebar mode buttons
+      const sideB2C = document.getElementById('sideModeB2C');
+      const sideB2B = document.getElementById('sideModeB2B');
+      sideB2C.className = isB2C
+        ? 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-[#1d4ed8] dark:text-blue-300 transition-colors'
+        : 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1e293b] transition-colors';
+      sideB2B.className = !isB2C
+        ? 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-[#d97706] dark:text-amber-400 transition-colors'
+        : 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1e293b] transition-colors';
+
+      // Mobile bottom nav highlights
+      document.getElementById('mobNavB2C').className = isB2C
+        ? 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#1d4ed8] dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40'
+        : 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-slate-500 dark:text-slate-400';
+      document.getElementById('mobNavB2B').className = !isB2C
+        ? 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#d97706] dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40'
+        : 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-slate-500 dark:text-slate-400';
+
+      // Hero Banner context switch
+      const heroBanner = document.getElementById('heroBanner');
+      if (isB2C) {
+        heroBanner.className = 'relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb] text-white p-5 sm:p-6 shadow-sm';
+        document.getElementById('heroBadge').textContent = 'Direct-to-Maker Store · Low-Data 3D Preview';
+        document.getElementById('heroTitle').textContent = 'Precision 3D-Printed Moulds, Desk Organisers & Cosplay Kits';
+        document.getElementById('heroDesc').innerHTML = 'Fast mobile browsing with click-to-load 3D previews. Look for the amber <strong class="text-amber-300">Bargain</strong> tag on select studio-direct items to name your own price.';
+        document.getElementById('heroPrimaryCta').textContent = 'Explore Bargains';
+        document.getElementById('heroSecondaryCta').textContent = 'Switch to B2B Bulk';
+      } else {
+        heroBanner.className = 'relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#0f172a] via-[#1e3a8a] to-[#b45309] text-white p-5 sm:p-6 shadow-sm';
+        document.getElementById('heroBadge').textContent = 'B2B Institutional & Wholesale · Direct Manufacturing';
+        document.getElementById('heroTitle').textContent = 'Bulk 3D Printing & Institutional Kits — Direct From Our Studio';
+        document.getElementById('heroDesc').innerHTML = 'Scaled architectural models for builders, STEM inventor kits &amp; POP paint kits for schools, and bulk 3D wedding invitation cards.';
+        document.getElementById('heroPrimaryCta').textContent = 'Request Custom Quote';
+        document.getElementById('heroSecondaryCta').textContent = 'Back to B2C Shop';
+      }
+    }
+
+    // ==================== INLINE SVG ILLUSTRATIONS (0 KB EXTERNAL IMAGES) ====================
+    function getMotifSVG(motif) {
+      const map = {
+        flower: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#1d4ed8] dark:text-blue-400"><circle cx="60" cy="60" r="10" fill="currentColor" opacity="0.2"/><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="60" cy="36" rx="13" ry="20"/><ellipse cx="60" cy="84" rx="13" ry="20"/><ellipse cx="36" cy="60" rx="20" ry="13"/><ellipse cx="84" cy="60" rx="20" ry="13"/><circle cx="60" cy="60" r="9"/></g></svg>`,
+        pillar: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#1d4ed8] dark:text-blue-400"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="34" y="22" width="52" height="76" rx="10"/><line x1="46" y1="22" x2="46" y2="98"/><line x1="60" y1="22" x2="60" y2="98"/><line x1="74" y1="22" x2="74" y2="98"/></g></svg>`,
+        oval: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#1d4ed8] dark:text-blue-400"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="60" cy="60" rx="38" ry="24"/><ellipse cx="60" cy="60" rx="26" ry="14" stroke-dasharray="4 4"/></g></svg>`,
+        grid: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#1d4ed8] dark:text-blue-400"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="28" width="80" height="64" rx="6"/><line x1="20" y1="50" x2="100" y2="50"/><line x1="46" y1="28" x2="46" y2="92"/><line x1="74" y1="28" x2="74" y2="92"/></g></svg>`,
+        figurine: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#1d4ed8] dark:text-blue-400"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="34" r="12"/><path d="M40 94l6-30-10-8 10-12h28l10 12-10 8 6 30"/><line x1="30" y1="94" x2="90" y2="94"/></g></svg>`,
+        shield: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#1d4ed8] dark:text-blue-400"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 20l30 12v24c0 20-13 35-30 44-17-9-30-24-30-44V32l30-12z"/><path d="M46 54l14 10 14-10"/></g></svg>`,
+        clamp: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#1d4ed8] dark:text-blue-400"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M32 34h56v16H48v20h40v16H32V34z"/><circle cx="72" cy="78" r="5"/></g></svg>`,
+        hex: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#1d4ed8] dark:text-blue-400"><g fill="none" stroke="currentColor" stroke-width="2"><polygon points="60,24 90,42 90,78 60,96 30,78 30,42"/><polygon points="60,40 76,50 76,70 60,80 44,70 44,50" opacity="0.65"/></g></svg>`,
+        building: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#d97706] dark:text-amber-400"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="26" y="34" width="32" height="62" rx="2"/><rect x="58" y="20" width="36" height="76" rx="2"/><path d="M36 46h12M36 58h12M36 70h12M68 34h16M68 46h16M68 58h16M68 70h16"/><line x1="16" y1="96" x2="104" y2="96"/></g></svg>`,
+        gears: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#d97706] dark:text-amber-400"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="48" cy="54" r="16"/><circle cx="48" cy="54" r="6"/><circle cx="78" cy="74" r="12"/><circle cx="78" cy="74" r="4"/><path d="M48 32v6M48 70v6M26 54h6M64 54h6"/></g></svg>`,
+        paint: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#d97706] dark:text-amber-400"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 24c-20 0-36 14-36 32 0 16 12 28 28 28h6c5 0 8-3 8-7 0-3-2-5-2-8 0-4 3-7 7-7h9c9 0 16-7 16-16 0-12-16-22-36-22z"/><circle cx="42" cy="50" r="3" fill="currentColor"/><circle cx="56" cy="40" r="3" fill="currentColor"/><circle cx="72" cy="46" r="3" fill="currentColor"/></g></svg>`,
+        card: `<svg viewBox="0 0 120 120" class="w-24 h-24 text-[#d97706] dark:text-amber-400"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="22" y="30" width="76" height="60" rx="6"/><path d="M22 36l38 26 38-26"/><circle cx="60" cy="64" r="8"/></g></svg>`
+      };
+      return map[motif] || map.hex;
+    }
+
+    // ==================== RENDER SIDEBAR, PILLS & CATALOG ====================
+    function renderSidebarCategories() {
+      const list = currentMode === 'b2c' ? b2cCategories : b2bCategories;
+      const container = document.getElementById('sidebarCategoryList');
+      container.innerHTML = list.map(cat => {
+        const isActive = cat === activeCategory;
+        const isBargain = cat === 'Bargain Eligible';
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            title="${cat}"
+            class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
+              isActive
+                ? (isBargain ? 'bg-amber-50 dark:bg-amber-500/15 text-[#d97706] dark:text-amber-400' : 'bg-blue-50 dark:bg-blue-950/50 text-[#1d4ed8] dark:text-blue-300')
+                : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1e293b] hover:text-[#0f172a] dark:hover:text-white'
+            }"
+          >
+            <span class="w-5 h-5 flex items-center justify-center shrink-0">
+              ${isBargain
+                ? '<svg class="w-4 h-4 text-[#d97706]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg>'
+                : '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
+              }
+            </span>
+            <span class="sidebar-text ${desktopSidebarExpanded ? '' : 'hidden'} truncate">${cat}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderPills() {
+      const list = currentMode === 'b2c' ? b2cCategories : b2bCategories;
+      const strip = document.getElementById('pillStrip');
+      strip.innerHTML = list.map(cat => {
+        const active = cat === activeCategory;
+        const isBargain = cat === 'Bargain Eligible';
+        let cls = 'px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-colors border ';
+        if (active) {
+          cls += isBargain || currentMode === 'b2b'
+            ? 'bg-[#d97706] text-white border-[#d97706]'
+            : 'bg-[#1d4ed8] text-white border-[#1d4ed8]';
+        } else {
+          cls += isBargain
+            ? 'bg-amber-50 dark:bg-amber-500/10 text-[#d97706] dark:text-amber-400 border-amber-300 dark:border-amber-500/30 hover:bg-amber-100 dark:hover:bg-amber-500/20'
+            : 'bg-white dark:bg-[#161b24] text-slate-700 dark:text-slate-300 border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#2563eb]';
+        }
+        return `<button onclick="selectCategory('${cat}')" class="${cls}">${cat}</button>`;
+      }).join('');
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const empty = document.getElementById('emptyState');
+      const heading = document.getElementById('catalogHeading');
+      const sub = document.getElementById('catalogSub');
+      const countEl = document.getElementById('itemCount');
+      const q = searchQuery.trim().toLowerCase();
+
+      heading.textContent = activeCategory;
+
+      if (currentMode === 'b2c') {
+        sub.textContent = 'Tap any item for full specs & click-to-load 3D preview';
+        const filtered = b2cProducts.filter(p => {
+          const catMatch =
+            activeCategory === 'Entire Catalogue' ||
+            (activeCategory === 'Bargain Eligible' && p.bargainEnabled) ||
+            p.category === activeCategory;
+          const searchMatch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.dims.toLowerCase().includes(q);
+          return catMatch && searchMatch;
+        });
+
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'product' : 'products'}`;
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered.map(p => {
+          const bargainedPrice = unlockedBargains[p.id];
+          return `
+            <article class="group rounded-2xl bg-white dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#2563eb] dark:hover:border-[#2563eb] shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden">
+              <!-- Visual Header (Click opens PDP) -->
+              <div onclick="openPdpModal('${p.id}')" class="relative aspect-[4/3] bg-slate-50 dark:bg-[#0e1117] flex items-center justify-center cursor-pointer overflow-hidden border-b border-[#e2e8f0]/70 dark:border-[#1e293b]">
+                <div class="group-hover:scale-105 transition-transform duration-300">${getMotifSVG(p.motif)}</div>
+
+                <!-- Top-Left Bargain Badge (only if eligible) -->
+                ${p.bargainEnabled ? `
+                  <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 text-[#b45309] dark:text-amber-300 text-[10px] font-bold">
+                    ${bargainedPrice ? 'Bargain Unlocked' : 'Bargain Open'}
+                  </span>
+                ` : ''}
+
+                <!-- Bottom-Right Click-to-Load 3D Pill -->
+                <button
+                  onclick="event.stopPropagation(); openPdpModal('${p.id}', true);"
+                  class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#161b24]/95 hover:bg-[#1d4ed8] hover:text-white border border-[#e2e8f0] dark:border-[#1e293b] text-[10px] font-bold text-[#0f172a] dark:text-slate-200 shadow-xs transition-colors flex items-center gap-1"
+                >
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+                  View in 3D · ${p.fileSizeKB} KB
+                </button>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div onclick="openPdpModal('${p.id}')" class="cursor-pointer">
+                  <p class="text-[11px] font-bold text-[#1d4ed8] dark:text-blue-400">${p.category}</p>
+                  <h3 class="text-sm font-extrabold text-[#0f172a] dark:text-white line-clamp-1 mt-0.5">${p.name}</h3>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${p.dims} · ${p.material}</p>
+                </div>
+
+                <!-- Price + Actions -->
+                <div class="space-y-2.5 pt-1">
+                  <div class="flex items-baseline gap-2">
+                    ${bargainedPrice ? `
+                      <span class="text-base font-extrabold text-[#1d4ed8] dark:text-blue-400">₹${bargainedPrice.toLocaleString('en-IN')}</span>
+                      <span class="text-xs text-slate-400 line-through">₹${p.price.toLocaleString('en-IN')}</span>
+                      <span class="text-[10px] font-bold text-[#d97706]">Saved ₹${(p.price - bargainedPrice).toLocaleString('en-IN')}</span>
+                    ` : `
+                      <span class="text-base font-extrabold text-[#0f172a] dark:text-white">₹${p.price.toLocaleString('en-IN')}</span>
+                    `}
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button
+                      onclick="addToCart('${p.id}', 'b2c')"
+                      class="flex-1 py-2 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-xs font-bold transition-colors"
+                    >
+                      ${bargainedPrice ? 'Add at Bargain Price' : 'Add to Cart'}
+                    </button>
+                    ${p.bargainEnabled && !bargainedPrice ? `
+                      <button
+                        onclick="openBargainModal('${p.id}')"
+                        class="px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/15 hover:bg-amber-100 dark:hover:bg-amber-500/25 border border-amber-300 dark:border-amber-500/40 text-[#b45309] dark:text-amber-300 text-xs font-bold transition-colors"
+                      >
+                        Bargain
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        // ==================== B2B VIEW ====================
+        sub.textContent = 'Direct institutional & bulk pricing · Request a custom quote or order a sample';
+        const filtered = b2bOfferings.filter(item => {
+          const catMatch = activeCategory === 'All B2B' || item.category === activeCategory;
+          const searchMatch = !q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || item.audience.toLowerCase().includes(q);
+          return catMatch && searchMatch;
+        });
+
+        countEl.textContent = `${filtered.length} B2B ${filtered.length === 1 ? 'solution' : 'solutions'}`;
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered.map(item => `
+          <article class="rounded-2xl bg-white dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#d97706] shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden">
+            <div class="relative aspect-[16/10] bg-slate-50 dark:bg-[#0e1117] flex items-center justify-center border-b border-[#e2e8f0]/70 dark:border-[#1e293b]">
+              ${getMotifSVG(item.motif)}
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 text-[#b45309] dark:text-amber-300 text-[10px] font-bold">
+                MOQ: ${item.moqLabel}
+              </span>
+              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/95 dark:bg-[#161b24]/95 border border-[#e2e8f0] dark:border-[#1e293b] text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                Lead: ${item.leadTime}
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div class="space-y-1">
+                <p class="text-[11px] font-bold text-[#d97706] dark:text-amber-400">${item.audience}</p>
+                <h3 class="text-sm font-extrabold text-[#0f172a] dark:text-white leading-snug">${item.name}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">${item.desc}</p>
+              </div>
+
+              <div class="space-y-2.5 pt-2 border-t border-[#e2e8f0]/70 dark:border-[#1e293b]">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold text-[#0f172a] dark:text-white">${item.priceDisplay}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">Sample: ₹${item.samplePrice}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    onclick="openB2BQuoteModal('${item.id}')"
+                    class="flex-1 py-2 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-xs font-bold transition-colors"
+                  >
+                    Request Bulk Quote
+                  </button>
+                  <button
+                    onclick="addToCart('${item.id}', 'b2b')"
+                    class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#0e1117] hover:bg-slate-200 dark:hover:bg-[#1e293b] border border-[#e2e8f0] dark:border-[#1e293b] text-[#0f172a] dark:text-white text-xs font-bold transition-colors whitespace-nowrap"
+                  >
+                    Order Sample
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderSidebarCategories();
+      renderPills();
+      renderCatalog();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      activeCategory = currentMode === 'b2c' ? 'Entire Catalogue' : 'All B2B';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      renderSidebarCategories();
+      renderPills();
+      renderCatalog();
+    }
+
+    // ==================== PRODUCT DETAIL MODAL & 3D ENGINE ====================
+    let canvas3D, ctx3D, raf3D = null;
+    let angleX = 0.45, angleY = 0.65, zoomScale = 1.0, wireframeMode = false;
+    let dragging3D = false, lastX = 0, lastY = 0;
+    let currentMesh = null;
+
+    function openPdpModal(productId, autoLoad3D = false) {
+      const p = b2cProducts.find(x => x.id === productId);
+      if (!p) return;
+      activePdpProduct = p;
+
+      document.getElementById('pdpCategory').textContent = p.category;
+      document.getElementById('pdpTitle').textContent = p.name;
+      document.getElementById('pdpDesc').textContent = p.desc;
+      document.getElementById('pdpDims').textContent = p.dims;
+      document.getElementById('pdpMaterial').textContent = p.material;
+      document.getElementById('pdpWeight').textContent = p.weight;
+      document.getElementById('pdpDispatch').textContent = p.dispatch;
+      document.getElementById('pdpSvgContainer').innerHTML = getMotifSVG(p.motif);
+      document.getElementById('pdpFileSizeBadge').textContent = `· ${p.fileSizeKB} KB`;
+      document.getElementById('pdpLoad3DText').textContent = `Load 3D · ${p.fileSizeKB} KB`;
+
+      updatePdpPricingUI(p);
+
+      const modal = document.getElementById('pdpModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      setPdpTab(autoLoad3D ? '3d' : 'photo');
+    }
+
+    function updatePdpPricingUI(p) {
+      const bargained = unlockedBargains[p.id];
+      const priceBlock = document.getElementById('pdpPriceBlock');
+      const addBtn = document.getElementById('pdpAddCartBtn');
+      const bargainBtn = document.getElementById('pdpBargainBtn');
+
+      if (bargained) {
+        priceBlock.innerHTML = `
+          <span class="text-2xl font-extrabold text-[#1d4ed8] dark:text-blue-400">₹${bargained.toLocaleString('en-IN')}</span>
+          <span class="text-sm text-slate-400 line-through">₹${p.price.toLocaleString('en-IN')}</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-[#b45309] dark:text-amber-300 text-[11px] font-bold">Bargain Price Unlocked</span>
+        `;
+        addBtn.textContent = `Add to Cart at ₹${bargained.toLocaleString('en-IN')}`;
+        bargainBtn.classList.add('hidden');
+      } else {
+        priceBlock.innerHTML = `<span class="text-2xl font-extrabold text-[#0f172a] dark:text-white">₹${p.price.toLocaleString('en-IN')}</span>`;
+        addBtn.textContent = `Add to Cart · ₹${p.price.toLocaleString('en-IN')}`;
+        if (p.bargainEnabled) {
+          bargainBtn.classList.remove('hidden');
+          bargainBtn.onclick = () => { closePdpModal(); openBargainModal(p.id); };
+        } else {
+          bargainBtn.classList.add('hidden');
+        }
+      }
+
+      addBtn.onclick = () => {
+        addToCart(p.id, 'b2c');
+        closePdpModal();
+        toggleCartDrawer(true);
+      };
+    }
+
+    function setPdpTab(tab) {
+      const photoPane = document.getElementById('pdpPhotoPane');
+      const pane3D = document.getElementById('pdp3DPane');
+      const btnPhoto = document.getElementById('tabPhotoBtn');
+      const btn3D = document.getElementById('tab3DBtn');
+
+      if (tab === 'photo') {
+        photoPane.classList.remove('hidden');
+        pane3D.classList.add('hidden');
+        btnPhoto.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#161b24] text-[#0f172a] dark:text-white shadow-xs';
+        btn3D.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1';
+        if (raf3D) cancelAnimationFrame(raf3D);
+      } else {
+        photoPane.classList.add('hidden');
+        pane3D.classList.remove('hidden');
+        btn3D.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-[#1d4ed8] text-white shadow-xs flex items-center justify-center gap-1';
+        btnPhoto.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400';
+        startLazy3DViewer(activePdpProduct);
+      }
+    }
+
+    function closePdpModal() {
+      const modal = document.getElementById('pdpModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (raf3D) cancelAnimationFrame(raf3D);
+    }
+
+    function buildMesh(shape) {
+      if (shape === 'octa') {
+        return {
+          verts: [[0,1.25,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1],[0,-1.25,0]],
+          faces: [[0,1,2],[0,2,3],[0,3,4],[0,4,1],[5,2,1],[5,3,2],[5,4,3],[5,1,4]]
+        };
+      }
+      if (shape === 'prism') {
+        const verts = [], faces = [], n = 6, r = 0.9, h = 1.05;
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2;
+          verts.push([Math.cos(a) * r, -h, Math.sin(a) * r]);
+          verts.push([Math.cos(a) * r,  h, Math.sin(a) * r]);
+        }
+        for (let i = 0; i < n; i++) {
+          const next = (i + 1) % n;
+          faces.push([i * 2, next * 2, next * 2 + 1, i * 2 + 1]);
+        }
+        faces.push([0,2,4,6,8,10], [11,9,7,5,3,1]);
+        return { verts, faces };
+      }
+      return {
+        verts: [[-1,-0.7,-1],[1,-0.7,-1],[1,0.7,-1],[-1,0.7,-1],[-1,-0.7,1],[1,-0.7,1],[1,0.7,1],[-1,0.7,1]],
+        faces: [[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]]
+      };
+    }
+
+    function startLazy3DViewer(product) {
+      const loader = document.getElementById('pdp3DLoader');
+      const bar = document.getElementById('pdpProgressBar');
+      document.getElementById('pdpLoaderText').textContent = `Fetching compressed mesh (${product.fileSizeKB} KB)...`;
+      loader.classList.remove('hidden');
+      bar.style.width = '15%';
+
+      currentMesh = buildMesh(product.shape);
+      zoomScale = 1.0;
+      wireframeMode = false;
+      document.getElementById('pdpWireframeBtn').textContent = 'Wireframe';
+
+      canvas3D = document.getElementById('pdpCanvas3D');
+      ctx3D = canvas3D.getContext('2d');
+      resizeCanvas3D();
+
+      setTimeout(() => { bar.style.width = '70%'; }, 120);
+      setTimeout(() => {
+        bar.style.width = '100%';
+        setTimeout(() => {
+          loader.classList.add('hidden');
+          if (raf3D) cancelAnimationFrame(raf3D);
+          render3DFrame();
+        }, 120);
+      }, 280);
+    }
+
+    function resizeCanvas3D() {
+      if (!canvas3D || !canvas3D.parentElement) return;
+      const rect = canvas3D.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas3D.width = rect.width * window.devicePixelRatio;
+      canvas3D.height = rect.height * window.devicePixelRatio;
+      ctx3D.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+
+    function render3DFrame() {
+      if (!ctx3D || !currentMesh) return;
+      const w = canvas3D.clientWidth, h = canvas3D.clientHeight;
+      ctx3D.clearRect(0, 0, w, h);
+      if (!dragging3D) angleY += 0.009;
+
+      const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
+      const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+      const fov = 240 * zoomScale, cx = w / 2, cy = h / 2;
+
+      const projected = currentMesh.verts.map(([x, y, z]) => {
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = y * sinX + z1 * cosX + 4.1;
+        const s = fov / z2;
+        return { x: cx + x1 * s, y: cy + y2 * s, z: z2, vx: x1, vy: y2, vz: z2 };
+      });
+
+      const sorted = currentMesh.faces.map(f => ({
+        f,
+        avgZ: f.reduce((sum, i) => sum + projected[i].z, 0) / f.length
+      })).sort((a, b) => b.avgZ - a.avgZ);
+
+      sorted.forEach(({ f }) => {
+        ctx3D.beginPath();
+        f.forEach((idx, i) => i === 0 ? ctx3D.moveTo(projected[idx].x, projected[idx].y) : ctx3D.lineTo(projected[idx].x, projected[idx].y));
+        ctx3D.closePath();
+
+        if (!wireframeMode) {
+          const p0 = projected[f[0]], p1 = projected[f[1]], p2 = projected[f[2]];
+          const ux = p1.vx - p0.vx, uy = p1.vy - p0.vy, uz = p1.vz - p0.vz;
+          const vx = p2.vx - p0.vx, vy = p2.vy - p0.vy, vz = p2.vz - p0.vz;
+          const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+          const len = Math.hypot(nx, ny, nz) || 1;
+          const light = Math.max(0.25, Math.min(1, (-nz / len) * 0.75 + 0.35));
+          ctx3D.fillStyle = `rgba(${Math.round(29 + light * 40)}, ${Math.round(78 + light * 75)}, ${Math.round(216 + light * 35)}, 0.85)`;
+          ctx3D.fill();
+        }
+        ctx3D.strokeStyle = wireframeMode ? '#60a5fa' : 'rgba(191, 219, 254, 0.8)';
+        ctx3D.lineWidth = wireframeMode ? 1.5 : 1.1;
+        ctx3D.stroke();
+      });
+
+      raf3D = requestAnimationFrame(render3DFrame);
+    }
+
+    function zoom3D(delta) { zoomScale = Math.max(0.6, Math.min(1.8, zoomScale + delta)); }
+    function toggleWireframe() {
+      wireframeMode = !wireframeMode;
+      document.getElementById('pdpWireframeBtn').textContent = wireframeMode ? 'Solid' : 'Wireframe';
+    }
+
+    (function bind3DDrag() {
+      const c = document.getElementById('pdpCanvas3D');
+      const start = (x, y) => { dragging3D = true; lastX = x; lastY = y; };
+      const move = (x, y) => {
+        if (!dragging3D) return;
+        angleY += (x - lastX) * 0.012;
+        angleX += (y - lastY) * 0.012;
+        lastX = x; lastY = y;
+      };
+      const end = () => { dragging3D = false; };
+      c.addEventListener('mousedown', e => start(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+      window.addEventListener('mouseup', end);
+      c.addEventListener('touchstart', e => { if (e.touches[0]) start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      c.addEventListener('touchmove', e => { if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      c.addEventListener('touchend', end);
+      window.addEventListener('resize', resizeCanvas3D);
+    })();
+
+    // ==================== BARGAIN NEGOTIATION ENGINE ====================
+    function openBargainModal(productId) {
+      const p = b2cProducts.find(x => x.id === productId);
+      if (!p || !p.bargainEnabled) return;
+      activeBargainProduct = p;
+
+      const used = bargainAttempts[p.id] || 0;
+      const remaining = Math.max(0, 3 - used);
+
+      document.getElementById('bargainTitle').textContent = p.name;
+      document.getElementById('bargainListedPrice').textContent = `₹${p.price.toLocaleString('en-IN')}`;
+      document.getElementById('bargainAttemptsBadge').textContent = `${remaining} ${remaining === 1 ? 'attempt' : 'attempts'} left`;
+      document.getElementById('bargainInput').value = '';
+      document.getElementById('bargainInput').disabled = remaining === 0;
+      document.getElementById('bargainSubmitBtn').disabled = remaining === 0;
+
+      // Quick suggestion chips (10%, 20%, 30% off)
+      const chips = [Math.round(p.price * 0.9), Math.round(p.price * 0.8), Math.round(p.price * 0.7)];
+      document.getElementById('bargainChips').innerHTML = chips.map(val => `
+        <button type="button" onclick="document.getElementById('bargainInput').value=${val}" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-[#0e1117] hover:bg-amber-100 dark:hover:bg-amber-500/20 border border-[#e2e8f0] dark:border-[#1e293b] text-xs font-bold text-slate-700 dark:text-slate-200 transition-colors">
+          Try ₹${val}
+        </button>
+      `).join('');
+
+      const fb = document.getElementById('bargainFeedback');
+      fb.classList.add('hidden');
+      fb.innerHTML = '';
+
+      const modal = document.getElementById('bargainModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBargainModal() {
+      const modal = document.getElementById('bargainModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitBargainOffer(e) {
+      e.preventDefault();
+      const p = activeBargainProduct;
+      if (!p) return;
+
+      const offer = parseInt(document.getElementById('bargainInput').value, 10);
+      if (isNaN(offer) || offer <= 0) return;
+
+      bargainAttempts[p.id] = (bargainAttempts[p.id] || 0) + 1;
+      const remaining = Math.max(0, 3 - bargainAttempts[p.id]);
+      document.getElementById('bargainAttemptsBadge').textContent = `${remaining} ${remaining === 1 ? 'attempt' : 'attempts'} left`;
+
+      const fb = document.getElementById('bargainFeedback');
+      fb.classList.remove('hidden');
+
+      const floor = p.minBargainPrice;
+      const closeThreshold = Math.round(floor * 0.85);
+
+      if (offer >= floor) {
+        // ACCEPTED!
+        const finalPrice = Math.min(offer, p.price - 1);
+        unlockBargainPrice(p.id, finalPrice);
+        fb.className = 'p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-300 dark:border-blue-500/40 text-xs space-y-2.5';
+        fb.innerHTML = `
+          <p class="font-extrabold text-[#1d4ed8] dark:text-blue-300 text-sm">Deal Accepted! ₹${finalPrice.toLocaleString('en-IN')} Unlocked</p>
+          <p class="text-slate-600 dark:text-slate-300">You saved ₹${(p.price - finalPrice).toLocaleString('en-IN')} off the listed price. This private price is now active for your cart.</p>
+          <button type="button" onclick="addToCart('${p.id}', 'b2c'); closeBargainModal(); toggleCartDrawer(true);" class="w-full py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white font-bold text-xs">
+            Add at Bargain Price (₹${finalPrice.toLocaleString('en-IN')})
+          </button>
+        `;
+        document.getElementById('bargainInput').disabled = true;
+        document.getElementById('bargainSubmitBtn').disabled = true;
+      } else if (offer >= closeThreshold) {
+        // COUNTER-OFFER (within 15% below floor)
+        const counter = Math.min(p.price - 10, Math.round(floor * 1.05));
+        fb.className = 'p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/40 text-xs space-y-2.5';
+        fb.innerHTML = `
+          <p class="font-bold text-[#b45309] dark:text-amber-300">Close! How about ₹${counter.toLocaleString('en-IN')}? Deal?</p>
+          <p class="text-slate-600 dark:text-slate-300">That's the best we can do directly from our studio.</p>
+          <button type="button" onclick="acceptCounterOffer('${p.id}', ${counter})" class="w-full py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-bold text-xs">
+            Accept Counter-Offer (₹${counter.toLocaleString('en-IN')})
+          </button>
+        `;
+      } else {
+        // TOO LOW
+        fb.className = 'p-3.5 rounded-xl bg-slate-100 dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] text-xs space-y-1';
+        fb.innerHTML = remaining > 0
+          ? `<p class="font-bold text-[#0f172a] dark:text-white">Too low for our studio print cost.</p><p class="text-slate-600 dark:text-slate-400">Try offering a bit higher — you have ${remaining} ${remaining === 1 ? 'attempt' : 'attempts'} left.</p>`
+          : `<p class="font-bold text-[#0f172a] dark:text-white">No bargain attempts left for this item.</p><p class="text-slate-600 dark:text-slate-400">You can still add it at the listed price of ₹${p.price.toLocaleString('en-IN')}.</p>`;
+      }
+
+      if (remaining === 0 && offer < floor) {
+        document.getElementById('bargainInput').disabled = true;
+        document.getElementById('bargainSubmitBtn').disabled = true;
+      }
+    }
+
+    function acceptCounterOffer(productId, counterPrice) {
+      unlockBargainPrice(productId, counterPrice);
+      addToCart(productId, 'b2c');
+      closeBargainModal();
+      toggleCartDrawer(true);
+    }
+
+    function unlockBargainPrice(productId, price) {
+      unlockedBargains[productId] = price;
+      localStorage.setItem('layerforge_bargains', JSON.stringify(unlockedBargains));
+      // Update any existing cart item for this product to the new bargain price
+      const existing = cart.find(i => i.id === productId);
+      if (existing) {
+        existing.price = price;
+        localStorage.setItem('layerforge_cart', JSON.stringify(cart));
+        renderCart();
+      }
+      renderCatalog();
+    }
+
+    // ==================== B2B BULK QUOTE MODAL ====================
+    function openB2BQuoteModal(id) {
+      const item = b2bOfferings.find(x => x.id === id);
+      if (!item) return;
+      activeQuoteItem = item;
+      document.getElementById('quoteProductTitle').textContent = item.name;
+      document.getElementById('quoteMoqText').textContent = `MOQ ${item.moqLabel}`;
+      const qtyInput = document.getElementById('quoteQty');
+      qtyInput.min = item.moq;
+      qtyInput.value = item.moq;
+      updateQuoteEstimate();
+
+      const modal = document.getElementById('b2bQuoteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateQuoteEstimate() {
+      if (!activeQuoteItem) return;
+      const qty = Math.max(activeQuoteItem.moq, parseInt(document.getElementById('quoteQty').value || activeQuoteItem.moq, 10));
+      const baseTotal = qty * activeQuoteItem.unitPrice;
+      const low = Math.round(baseTotal * 0.9);
+      const high = Math.round(baseTotal * 1.05);
+      document.getElementById('quoteEstimateRange').textContent = `₹${low.toLocaleString('en-IN')} – ₹${high.toLocaleString('en-IN')}`;
+    }
+
+    function closeB2BQuoteModal() {
+      const modal = document.getElementById('b2bQuoteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitB2BQuote(e) {
+      e.preventDefault();
+      const org = document.getElementById('quoteOrg').value.trim();
+      const qty = document.getElementById('quoteQty').value;
+      closeB2BQuoteModal();
+      e.target.reset();
+      showToast(`Bulk quote request sent for ${org} (${qty} units). Our B2B desk will WhatsApp you within 4 hrs.`);
+    }
+
+    // ==================== CART & CHECKOUT DRAWER ====================
+    function addToCart(id, type) {
+      let itemObj;
+      if (type === 'b2c') {
+        const p = b2cProducts.find(x => x.id === id);
+        if (!p) return;
+        const effectivePrice = unlockedBargains[p.id] || p.price;
+        itemObj = {
+          id: p.id,
+          name: p.name,
+          price: effectivePrice,
+          originalPrice: p.price,
+          isBargain: Boolean(unlockedBargains[p.id]),
+          qty: 1
+        };
+      } else {
+        const b = b2bOfferings.find(x => x.id === id);
+        if (!b) return;
+        itemObj = {
+          id: `${b.id}-sample`,
+          name: `${b.name} (Sample Unit)`,
+          price: b.samplePrice,
+          originalPrice: b.samplePrice,
+          isBargain: false,
+          qty: 1
+        };
+      }
+
+      const existing = cart.find(i => i.id === itemObj.id);
+      if (existing) {
+        existing.qty += 1;
+        existing.price = itemObj.price;
+        existing.isBargain = itemObj.isBargain;
+      } else {
+        cart.push(itemObj);
+      }
+
+      localStorage.setItem('layerforge_cart', JSON.stringify(cart));
+      renderCart();
+      showToast(`Added "${itemObj.name}" to cart`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      localStorage.setItem('layerforge_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      localStorage.setItem('layerforge_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById('cartItemsList');
+      const badge = document.getElementById('cartBadge');
+      const mobBadge = document.getElementById('mobCartBadge');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const checkoutTotalEl = document.getElementById('checkoutTotal');
+      const savingsPill = document.getElementById('cartSavingsPill');
+
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const totalSavings = cart.reduce((s, i) => s + Math.max(0, (i.originalPrice - i.price) * i.qty), 0);
+
+      badge.textContent = totalQty;
+      mobBadge.textContent = totalQty;
+      subtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+      checkoutTotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+
+      if (totalSavings > 0) {
+        savingsPill.textContent = `Bargain Saved ₹${totalSavings.toLocaleString('en-IN')}`;
+        savingsPill.classList.remove('hidden');
+      } else {
+        savingsPill.classList.add('hidden');
+      }
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-slate-500 dark:text-slate-400 text-sm">
+            <p class="font-semibold">Your cart is empty</p>
+            <p class="text-xs mt-1">Add B2C moulds, bargain deals, or B2B samples to get started.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = cart.map(item => `
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#161b24] border border-[#e2e8f0] dark:border-[#1e293b] flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-[#0f172a] dark:text-white truncate">${item.name}</p>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="text-xs font-extrabold text-[#1d4ed8] dark:text-blue-400">₹${item.price.toLocaleString('en-IN')}</span>
+              ${item.isBargain ? `<span class="text-[10px] text-slate-400 line-through">₹${item.originalPrice.toLocaleString('en-IN')}</span><span class="text-[10px] font-bold text-[#d97706]">Bargain</span>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded-md bg-white dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] text-xs font-bold">−</button>
+            <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+            <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded-md bg-white dark:bg-[#0e1117] border border-[#e2e8f0] dark:border-[#1e293b] text-xs font-bold">+</button>
+            <button onclick="removeFromCart('${item.id}')" aria-label="Remove" class="ml-1 text-slate-400 hover:text-[#0f172a] dark:hover:text-white text-xs">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCartDrawer(open) {
+      document.getElementById('cartDrawer').classList.toggle('translate-x-full', !open);
+      document.getElementById('cartOverlay').classList.toggle('hidden', !open);
+      if (open) backToCartStep();
+    }
+
+    function checkPincode() {
+      const val = document.getElementById('pincodeInput').value.trim();
+      const res = document.getElementById('pincodeResult');
+      res.classList.remove('hidden');
+      if (!/^[1-9][0-9]{5}$/.test(val)) {
+        res.className = 'text-[11px] font-semibold text-[#d97706]';
+        res.textContent = 'Please enter a valid 6-digit Indian pincode.';
+        return;
+      }
+      const isMetro = ['1', '4', '5', '6', '7'].includes(val[0]);
+      res.className = 'text-[11px] font-semibold text-[#1d4ed8] dark:text-blue-400';
+      res.textContent = isMetro
+        ? `Express delivery available to ${val} — Estimated 2–3 business days.`
+        : `Standard pan-India delivery to ${val} — Estimated 4–5 business days.`;
+    }
+
+    function goToCheckoutStep() {
+      if (cart.length === 0) {
+        showToast('Add at least one item before checking out.');
+        return;
+      }
+      document.getElementById('cartDrawerTitle').textContent = 'Checkout';
+      document.getElementById('cartStepView').classList.add('hidden');
+      document.getElementById('checkoutStepView').classList.remove('hidden');
+      document.getElementById('checkoutStepView').classList.add('flex');
+    }
+
+    function backToCartStep() {
+      document.getElementById('cartDrawerTitle').textContent = 'Your Cart';
+      document.getElementById('checkoutStepView').classList.add('hidden');
+      document.getElementById('checkoutStepView').classList.remove('flex');
+      document.getElementById('cartStepView').classList.remove('hidden');
+    }
+
+    function confirmOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('chkName').value.trim();
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      cart = [];
+      localStorage.setItem('layerforge_cart', JSON.stringify(cart));
+      renderCart();
+      e.target.reset();
+      toggleCartDrawer(false);
+      showToast(`Order confirmed for ${name} (₹${total.toLocaleString('en-IN')}). Razorpay UPI demo complete.`);
+    }
+
+    // ==================== TOAST ====================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // ==================== INITIALIZE ====================
+    updateModeUI();
+    renderSidebarCategories();
+    renderPills();
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
