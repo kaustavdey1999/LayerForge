@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>LayerForge Studio — Precision 3D-Printed Moulds, Kits &amp; Custom Prints</title>
+  <title>LayerForge Studio — Build Your Own 3D Print | Made With Love In India</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // Apply saved theme immediately before first paint to prevent flash on mobile/desktop
+    // Apply saved theme immediately before first paint to prevent flicker
     (function () {
       try {
         const saved = localStorage.getItem('lf_theme') || 'light';
@@ -28,8 +28,12 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            royal: '#1d4ed8',
-            cobalt: '#2563eb',
+            emeraldPulse: '#00ae42',
+            emeraldGlow: '#00c853',
+            carbonBg: '#121214',
+            carbonCard: '#1c1c1f',
+            carbonElev: '#232327',
+            carbonBorder: '#2e2e34',
             amberBrand: '#d97706',
           },
         },
@@ -37,463 +41,518 @@
     };
   </script>
   <style>
+    /* ==================== CARBON & EMERALD PULSE DESIGN TOKENS ==================== */
     :root {
-      --lf-bg: #f8fafc;
+      --lf-bg: #f6f7f9;
       --lf-surface: #ffffff;
-      --lf-surface-alt: #f1f5f9;
-      --lf-text: #0f172a;
-      --lf-muted: #64748b;
-      --lf-border: #e2e8f0;
-      --lf-primary: #1d4ed8;
+      --lf-surface-alt: #f4f4f5;
+      --lf-text: #111315;
+      --lf-muted: #52525b;
+      --lf-border: #e4e4e7;
+      --lf-btn-bg: #18181b;
+      --lf-btn-border: #27272a;
+      --lf-btn-text: #ffffff;
+      --lf-pill-bg: #f4f4f5;
+      --lf-pill-text: #18181b;
+      --lf-emerald: #00ae42;
+      --lf-emerald-bright: #00c853;
+      --lf-emerald-deep: #059669;
       --lf-amber: #d97706;
     }
+
     html.dark {
-      --lf-bg: #0b1120;
-      --lf-surface: #131c31;
-      --lf-surface-alt: #1b2640;
-      --lf-text: #f1f5f9;
-      --lf-muted: #94a3b8;
-      --lf-border: #1e293b;
-      --lf-primary: #3b82f6;
+      --lf-bg: #121214;
+      --lf-surface: #1c1c1f;
+      --lf-surface-alt: #232327;
+      --lf-text: #f4f4f5;
+      --lf-muted: #a1a1aa;
+      --lf-border: #2e2e34;
+      --lf-btn-bg: #2b2b30;
+      --lf-btn-border: #3f3f46;
+      --lf-btn-text: #ffffff;
+      --lf-pill-bg: #232327;
+      --lf-pill-text: #e4e4e7;
+      --lf-emerald: #00ae42;
+      --lf-emerald-bright: #00c853;
+      --lf-emerald-deep: #00ae42;
       --lf-amber: #f59e0b;
     }
+
     body {
       background-color: var(--lf-bg) !important;
       color: var(--lf-text) !important;
-      transition: background-color 150ms ease, color 150ms ease;
+      transition: background-color 180ms ease, color 180ms ease;
     }
-    .hero-shop-gradient {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #1d4ed8 100%);
+
+    /* Signature MakerWorld-style Carbon-to-Emerald Hover Button */
+    .btn-emerald {
+      background-color: var(--lf-btn-bg);
+      border: 1px solid var(--lf-btn-border);
+      color: var(--lf-btn-text);
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
     }
-    .hero-bulk-gradient {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #b45309 100%);
+    .btn-emerald:hover,
+    .btn-emerald:focus-visible,
+    .btn-emerald:active {
+      background-color: var(--lf-emerald);
+      border-color: var(--lf-emerald-bright);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(0, 174, 66, 0.35);
     }
+
+    /* Pill / Secondary Surface Button with Emerald Hover */
+    .pill-emerald {
+      background-color: var(--lf-pill-bg);
+      border: 1px solid var(--lf-border);
+      color: var(--lf-pill-text);
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+    .pill-emerald:hover,
+    .pill-emerald:focus-visible {
+      background-color: var(--lf-emerald);
+      border-color: var(--lf-emerald-bright);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 174, 66, 0.28);
+    }
+
+    /* Active Category Pill (High-contrast white in Dark Mode, Emerald in Light Mode) */
+    .pill-active {
+      background-color: #00ae42;
+      border: 1px solid #00c853;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 174, 66, 0.25);
+    }
+    html.dark .pill-active {
+      background-color: #f4f4f5;
+      border-color: #f4f4f5;
+      color: #121214;
+      box-shadow: none;
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .canvas-3d { cursor: grab; touch-action: none; }
     .canvas-3d:active { cursor: grabbing; }
-    model-viewer { width: 100%; height: 100%; background-color: #0b1120; --poster-color: transparent; }
+    model-viewer { width: 100%; height: 100%; background-color: #121214; --poster-color: transparent; }
     .meter-pip { transition: background-color 220ms ease, transform 220ms ease; }
   </style>
 </head>
-<body class="bg-[#f8fafc] dark:bg-[#0b1120] text-[#0f172a] dark:text-[#f1f5f9] font-sans antialiased overflow-x-hidden pb-20 md:pb-8 selection:bg-blue-600/20 selection:text-blue-700 dark:selection:text-blue-200">
+<body class="bg-[#f6f7f9] dark:bg-[#121214] text-[#111315] dark:text-[#f4f4f5] font-sans antialiased overflow-x-hidden pb-20 md:pb-0 selection:bg-[#00ae42]/20 selection:text-[#059669] dark:selection:text-[#00c853]">
 
-  <!-- ==================== STICKY TOP HEADER (REFERENCE MATCH) ==================== -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#131c31]/95 backdrop-blur-md border-b border-[#e2e8f0] dark:border-[#1e293b]">
-    <div class="max-w-[1380px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#1c1c1f]/95 backdrop-blur-md border-b border-[#e4e4e7] dark:border-[#2e2e34]">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
 
-      <!-- Left: Minimal 3-Bar Hamburger Icon (NO TEXT) + Brand -->
+      <!-- Left: Minimal 3-Bar Hamburger Icon ONLY + Brand -->
       <div class="flex items-center gap-2.5 shrink-0">
         <button
           type="button"
           onclick="toggleSidePanel(true)"
           aria-label="Open navigation and filters"
-          title="Menu &amp; Filters"
-          class="w-10 h-10 rounded-xl bg-slate-100/90 dark:bg-[#1b2640] hover:bg-slate-200/80 dark:hover:bg-[#243252] border border-[#e2e8f0] dark:border-[#1e293b] text-[#0f172a] dark:text-slate-100 flex items-center justify-center transition-colors touch-manipulation shrink-0"
+          title="Menu & Filters"
+          class="w-10 h-10 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] hover:bg-[#00ae42] dark:hover:bg-[#00ae42] border border-[#e4e4e7] dark:border-[#2e2e34] hover:border-[#00c853] text-[#111315] dark:text-[#f4f4f5] hover:text-white flex items-center justify-center transition-all touch-manipulation shrink-0"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
-            <line x1="4" y1="6" x2="20" y2="6" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="18" x2="20" y2="18" />
+            <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
 
-        <a href="#" onclick="switchSection('shop'); return false;" class="flex items-baseline gap-1.5 select-none">
-          <span class="font-extrabold text-base sm:text-lg tracking-tight text-[#0f172a] dark:text-white">LayerForge</span>
-          <span class="text-xs sm:text-sm font-bold text-[#1d4ed8] dark:text-[#3b82f6]">Studio</span>
+        <a href="#" onclick="switchSection('shop'); return false;" class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-[#18181b] dark:bg-[#00ae42] text-white flex items-center justify-center shadow-xs shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+              <path d="M3 7l9 5 9-5M12 12v10"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-extrabold text-sm sm:text-base tracking-tight text-[#111315] dark:text-white block">LayerForge</span>
+            <span class="text-[10px] font-bold text-[#059669] dark:text-[#00c853] uppercase tracking-wider block">Studio</span>
+          </div>
         </a>
       </div>
 
-      <!-- Center-Left: Segmented Pill Switcher (Shop | Bulk & Custom) -->
-      <div class="hidden sm:flex items-center p-1 rounded-full bg-slate-100 dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b] shrink-0">
-        <button id="btnSectionShop" type="button" onclick="switchSection('shop')" class="px-4 py-1.5 rounded-full text-xs font-bold transition-all">Shop</button>
-        <button id="btnSectionBulk" type="button" onclick="switchSection('bulk')" class="px-4 py-1.5 rounded-full text-xs font-bold transition-all">Bulk &amp; Custom</button>
-      </div>
-
-      <!-- Center: Rounded Search Input -->
-      <div class="order-last md:order-none w-full md:flex-1 max-w-lg">
+      <!-- Center: Search Bar -->
+      <div class="order-last md:order-none w-full md:flex-1 max-w-xl">
         <div class="relative flex items-center">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+          <svg class="w-4 h-4 text-[#52525b] dark:text-[#a1a1aa] absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
           </svg>
           <input
             id="searchInput"
             type="search"
-            placeholder="Search moulds, school kits, wedding cards, models..."
+            placeholder="Search moulds, organizers, figurines, ASA, TPU..."
             oninput="handleSearch(this.value)"
-            class="w-full h-10 pl-10 pr-4 rounded-full bg-slate-100 dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm text-[#0f172a] dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#2563eb] focus:bg-white dark:focus:bg-[#0b1120] transition-colors"
+            class="w-full h-10 pl-10 pr-4 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm text-[#111315] dark:text-[#f4f4f5] placeholder-[#71717a] dark:placeholder-[#a1a1aa] focus:outline-none focus:border-[#00ae42] focus:bg-white dark:focus:bg-[#121214] transition-colors"
           />
         </div>
       </div>
 
-      <!-- Right: Light/Dark Pill Toggle + Royal Blue Pill Cart -->
+      <!-- Right: Shop / Bulk Switcher + Theme Toggle + Cart -->
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Segmented Switcher -->
+        <div class="hidden sm:flex items-center p-1 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34]">
+          <button id="btnSectionShop" onclick="switchSection('shop')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Shop</button>
+          <button id="btnSectionBulk" onclick="switchSection('bulk')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Bulk &amp; Custom</button>
+        </div>
+
+        <!-- Touch-Friendly 40x40px Theme Toggle -->
         <button
           type="button"
           data-theme-toggle
-          title="Toggle Light / Dark Mode"
+          title="Switch Light / Dark Mode"
           aria-label="Toggle Light or Dark Mode"
-          class="h-10 px-3 sm:px-3.5 rounded-full bg-slate-100 dark:bg-[#1b2640] hover:bg-slate-200 dark:hover:bg-[#243252] border border-[#e2e8f0] dark:border-[#1e293b] text-[#0f172a] dark:text-slate-100 flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors touch-manipulation shrink-0"
+          class="w-10 h-10 sm:w-auto sm:px-3 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] hover:bg-[#00ae42] dark:hover:bg-[#00ae42] border border-[#e4e4e7] dark:border-[#2e2e34] hover:border-[#00c853] text-[#111315] dark:text-[#f4f4f5] hover:text-white flex items-center justify-center gap-1.5 text-xs font-semibold transition-all touch-manipulation shrink-0"
         >
           <svg class="w-4 h-4 theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
           </svg>
           <svg class="w-4 h-4 theme-icon-sun hidden text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
           </svg>
-          <span class="theme-label">Dark</span>
+          <span class="hidden lg:inline theme-label">Dark</span>
         </button>
 
+        <!-- Cart Button (Signature Carbon -> Emerald Hover) -->
         <button
           type="button"
           onclick="toggleCartDrawer(true)"
           title="Open Cart"
-          class="h-10 px-3.5 sm:px-4 rounded-full bg-[#1d4ed8] hover:bg-[#2563eb] text-white flex items-center gap-2 text-xs font-bold shadow-xs transition-colors touch-manipulation shrink-0"
+          class="btn-emerald relative h-10 px-3 sm:px-3.5 rounded-xl flex items-center gap-1.5 text-xs font-bold touch-manipulation shrink-0"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
-            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" />
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
           </svg>
           <span class="hidden sm:inline">Cart</span>
-          <span id="cartBadge" class="min-w-[20px] h-[20px] px-1.5 rounded-full bg-[#d97706] text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
+          <span id="cartBadge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#00ae42] text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== AUTO-HIDING LEFT SIDE PANEL (DESKTOP + MOBILE) ==================== -->
-  <div id="sidePanelOverlay" class="fixed inset-0 bg-slate-950/50 z-40 hidden backdrop-blur-[2px] transition-opacity" onclick="toggleSidePanel(false)"></div>
-  <aside id="sidePanelDrawer" class="fixed top-0 left-0 z-50 h-full w-[82vw] max-w-[300px] bg-white dark:bg-[#131c31] border-r border-[#e2e8f0] dark:border-[#1e293b] -translate-x-full transition-transform duration-200 flex flex-col justify-between shadow-2xl">
-    <div class="px-4 py-3.5 border-b border-[#e2e8f0] dark:border-[#1e293b] flex items-center justify-between">
-      <div class="flex items-baseline gap-1.5">
-        <span class="font-extrabold text-sm text-[#0f172a] dark:text-white">LayerForge</span>
-        <span class="text-xs font-bold text-[#1d4ed8] dark:text-[#3b82f6]">Studio</span>
+  <!-- ==================== AUTO-HIDING LEFT SIDE PANEL (DESKTOP & MOBILE) ==================== -->
+  <div id="sidePanelOverlay" class="fixed inset-0 bg-black/70 z-40 hidden backdrop-blur-xs" onclick="toggleSidePanel(false)"></div>
+  <aside id="sidePanelDrawer" class="fixed top-0 left-0 z-50 h-full w-[82vw] max-w-[290px] bg-white dark:bg-[#1c1c1f] border-r border-[#e4e4e7] dark:border-[#2e2e34] -translate-x-full transition-transform duration-200 flex flex-col justify-between shadow-2xl">
+    <div class="px-4 py-3.5 border-b border-[#e4e4e7] dark:border-[#2e2e34] flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-[#00ae42] text-white flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/></svg>
+        </div>
+        <span class="text-sm font-extrabold text-[#111315] dark:text-white">LayerForge</span>
       </div>
-      <button type="button" onclick="toggleSidePanel(false)" aria-label="Close panel" class="w-8 h-8 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-[#1e293b] flex items-center justify-center">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+      <button onclick="toggleSidePanel(false)" aria-label="Close panel" class="p-1.5 rounded-lg text-[#52525b] dark:text-[#a1a1aa] hover:bg-[#f4f4f5] dark:hover:bg-[#2b2b30] hover:text-[#111315] dark:hover:text-white">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div id="sidePanelContent" class="flex-1 overflow-y-auto p-4 space-y-5 no-scrollbar"></div>
 
-    <div class="p-4 border-t border-[#e2e8f0] dark:border-[#1e293b] bg-slate-50 dark:bg-[#0b1120]/50 space-y-2">
-      <div class="flex items-center gap-1.5 text-xs font-bold text-[#0f172a] dark:text-white">
-        <svg class="w-3.5 h-3.5 text-[#d97706] shrink-0" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+    <div class="p-4 border-t border-[#e4e4e7] dark:border-[#2e2e34] bg-[#f4f4f5] dark:bg-[#121214] space-y-1.5">
+      <div class="flex items-center gap-1.5 text-xs font-bold text-[#111315] dark:text-white">
+        <svg class="w-3.5 h-3.5 text-[#d97706] dark:text-[#f59e0b]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
         Made With Love In India
       </div>
-      <button type="button" onclick="toggleSidePanel(false); openQuoteModal('WhatsApp Support Inquiry');" class="w-full py-2 px-3 rounded-xl bg-white dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#2563eb] text-xs font-bold text-[#1d4ed8] dark:text-[#3b82f6] transition-colors">
-        WhatsApp Support →
+      <button onclick="toggleSidePanel(false); openQuoteModal('WhatsApp Support Inquiry');" class="text-[11px] font-bold text-[#059669] dark:text-[#00c853] hover:underline">
+        Need help choosing filament? WhatsApp →
       </button>
     </div>
   </aside>
 
-  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-  <main class="max-w-[1380px] mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-5">
+  <!-- ==================== MAIN CONTENT (FULL-WIDTH CLEAN LAYOUT) ==================== -->
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
 
-    <!-- HERO BANNER (EXACT REFERENCE AESTHETIC) -->
-    <section id="heroBanner" class="relative rounded-2xl overflow-hidden hero-shop-gradient text-white p-5 sm:p-7 shadow-sm">
-      <!-- Subtle decorative geometric wireframe on right -->
-      <svg class="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 w-48 h-48 text-white/10 pointer-events-none" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2">
-        <polygon points="60,10 105,35 105,85 60,110 15,85 15,35" />
-        <line x1="60" y1="10" x2="60" y2="110" />
-        <line x1="15" y1="35" x2="105" y2="85" />
-        <line x1="105" y1="35" x2="15" y2="85" />
-      </svg>
-
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-2 max-w-2xl">
-          <span id="heroBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold text-blue-50">
-            Direct-to-Maker Store · Low-Data 3D Preview
+    <!-- SINGLE LEAN STATIC HERO BANNER -->
+    <section id="heroBanner" class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#18181b] via-[#15221b] to-[#0f291e] dark:from-[#18181b] dark:via-[#141f19] dark:to-[#112218] border border-[#2e2e34] dark:border-[#00ae42]/30 text-white p-4 sm:p-6 shadow-xs">
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <span id="heroBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#00ae42]/15 border border-[#00ae42]/40 text-[10px] sm:text-[11px] font-bold text-[#4ade80]">
+            Direct-to-Maker Store · 5 Engineering Filaments
           </span>
-          <h1 id="heroTitle" class="text-xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-            Precision 3D-Printed Moulds, Desk Organisers &amp; Cosplay Kits
+          <h1 id="heroTitle" class="text-lg sm:text-2xl font-extrabold tracking-tight leading-snug">
+            Precision 3D Prints — Built Exactly to Your Spec
           </h1>
-          <p id="heroDesc" class="text-xs sm:text-sm text-blue-100/90 leading-relaxed max-w-xl">
-            Fast mobile browsing with click-to-load 3D previews and 5-filament customization. Look for the amber <strong class="text-amber-300 font-bold">Bargain</strong> tag on select items to name your own price.
+          <p id="heroDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            Pick <strong>PLA, PETG, ABS, ASA, or TPU</strong> with live 5-star strength &amp; heat meters. Look for the amber <span class="text-[#fbbf24] font-bold">Bargain</span> tag on select items to name your own price.
           </p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button id="heroPrimaryCta" type="button" onclick="handleHeroPrimaryCta()" class="px-4 py-2.5 rounded-xl bg-white text-[#1d4ed8] hover:bg-blue-50 text-xs sm:text-sm font-extrabold shadow-xs transition-colors">
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="heroPrimaryCta" onclick="handleHeroPrimaryCta()" class="btn-emerald px-4 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap">
             Explore Bargains
           </button>
-          <button id="heroSecondaryCta" type="button" onclick="switchSection(currentSection === 'shop' ? 'bulk' : 'shop')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition-colors">
+          <button id="heroSecondaryCta" onclick="switchSection(currentSection === 'shop' ? 'bulk' : 'shop')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#00ae42] border border-white/20 hover:border-[#00c853] text-white text-xs font-bold transition-all whitespace-nowrap">
             Bulk &amp; Custom Orders
           </button>
         </div>
       </div>
     </section>
 
-    <!-- TRUST STRIP (CLEAN SINGLE ROUNDED WHITE CARD BELOW HERO) -->
-    <div class="rounded-2xl bg-white dark:bg-[#131c31] border border-[#e2e8f0] dark:border-[#1e293b] px-4 py-2.5 shadow-2xs">
-      <div class="flex items-center justify-start sm:justify-between gap-5 overflow-x-auto no-scrollbar text-[11px] sm:text-xs font-semibold text-[#64748b] dark:text-slate-300 whitespace-nowrap">
-        <span class="flex items-center gap-2 text-[#0f172a] dark:text-white font-bold">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#1d4ed8] dark:bg-[#3b82f6]"></span>
-          Made With Love In India
-        </span>
-        <span class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#d97706]"></span>
-          UPI &amp; Cards via Razorpay
-        </span>
-        <span class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#1d4ed8] dark:bg-[#3b82f6]"></span>
-          Ships in 48 hrs
-        </span>
-        <span class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#d97706]"></span>
-          0 KB 3D Until You Tap
-        </span>
+    <!-- TRUST STRIP -->
+    <div class="rounded-xl bg-white dark:bg-[#1c1c1f] border border-[#e4e4e7] dark:border-[#2e2e34] px-3.5 py-2.5 flex items-center justify-start sm:justify-between gap-4 overflow-x-auto no-scrollbar text-[11px] sm:text-xs font-semibold text-[#52525b] dark:text-[#a1a1aa] whitespace-nowrap">
+      <span class="flex items-center gap-1.5 text-[#111315] dark:text-white font-bold">
+        <svg class="w-3.5 h-3.5 text-[#d97706] dark:text-[#f59e0b] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        Made With Love In India
+      </span>
+      <span class="text-zinc-300 dark:text-zinc-700">·</span>
+      <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#00ae42]"></span>UPI &amp; Cards via Razorpay</span>
+      <span class="text-zinc-300 dark:text-zinc-700">·</span>
+      <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span>Ships in 48 hrs</span>
+      <span class="text-zinc-300 dark:text-zinc-700">·</span>
+      <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#00ae42]"></span>0 KB 3D Until You Tap</span>
+    </div>
+
+    <!-- HORIZONTAL CATEGORY PILLS + COMPACT SORT DROPDOWN -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div id="pillStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 flex-1"></div>
+
+      <div id="sortControls" class="flex items-center gap-2 shrink-0">
+        <label for="sortSelect" class="text-[11px] font-bold text-[#52525b] dark:text-[#a1a1aa] whitespace-nowrap">Sort:</label>
+        <select
+          id="sortSelect"
+          onchange="setSortOrder(this.value)"
+          class="h-9 px-3 rounded-xl bg-white dark:bg-[#1c1c1f] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs font-bold text-[#111315] dark:text-[#f4f4f5] focus:outline-none focus:border-[#00ae42] cursor-pointer"
+        >
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Cheapest to Highest</option>
+          <option value="price-desc">Price: Highest to Cheapest</option>
+        </select>
       </div>
     </div>
 
-    <!-- CATEGORY PILLS STRIP -->
-    <div id="pillStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
-
-    <!-- ACTIVE FILTERS CHIPS BAR -->
+    <!-- ACTIVE FILTERS SUMMARY BAR -->
     <div id="activeFilterBar" class="hidden flex-wrap items-center gap-2 text-xs"></div>
 
-    <!-- ==================== SHOP VIEW ==================== -->
-    <section id="shopView" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-3">
+    <!-- ==================== SHOP VIEW (2-COL MOBILE / 4-COL DESKTOP) ==================== -->
+    <section id="shopView" class="space-y-3">
+      <div class="flex items-center justify-between gap-2">
         <div>
-          <h2 id="shopHeading" class="text-base sm:text-lg font-extrabold text-[#0f172a] dark:text-white">All Products</h2>
-          <p class="text-[11px] sm:text-xs text-[#64748b] dark:text-slate-400">Tap any item to customize material, color &amp; finish or preview in 3D</p>
+          <h2 id="shopHeading" class="text-sm sm:text-base font-extrabold text-[#111315] dark:text-white">All Products</h2>
+          <p class="text-[11px] text-[#52525b] dark:text-[#a1a1aa]">Tap any item to customize filament (PLA · PETG · ABS · ASA · TPU), colors &amp; finish</p>
         </div>
-
-        <div class="flex items-center gap-2">
-          <span id="shopCount" class="px-3 py-1.5 rounded-full bg-white dark:bg-[#131c31] border border-[#e2e8f0] dark:border-[#1e293b] text-[11px] font-bold text-[#64748b] dark:text-slate-300">8 items</span>
-          <select
-            id="sortSelect"
-            aria-label="Sort products"
-            onchange="setSortOrder(this.value)"
-            class="h-8 px-3 rounded-full bg-white dark:bg-[#131c31] border border-[#e2e8f0] dark:border-[#1e293b] text-[11px] sm:text-xs font-bold text-[#0f172a] dark:text-slate-100 focus:outline-none focus:border-[#2563eb] cursor-pointer"
-          >
-            <option value="featured">Sort: Featured</option>
-            <option value="price-asc">Price: Cheapest to Highest</option>
-            <option value="price-desc">Price: Highest to Cheapest</option>
-          </select>
-        </div>
+        <span id="shopCount" class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1c1c1f] border border-[#e4e4e7] dark:border-[#2e2e34] text-[11px] font-bold text-[#52525b] dark:text-[#a1a1aa] shrink-0">8 items</span>
       </div>
 
-      <!-- 2-COL MOBILE, 3-COL TABLET, 4-COL DESKTOP -->
-      <div id="shopGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+      <div id="shopGrid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4"></div>
     </section>
 
-    <!-- ==================== BULK & CUSTOM VIEW ==================== -->
+    <!-- ==================== BULK & CUSTOM VIEW (B2B) ==================== -->
     <section id="bulkView" class="hidden space-y-7">
       <!-- Bulk Packs (Min. Order: 1 Set = 20 Pieces) -->
-      <div id="bulkSetsBlock" class="space-y-3.5">
+      <div id="bulkSetsBlock" class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#d97706]">Ready-to-Order Institutional Packs</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#0f172a] dark:text-white">Bulk Packs — Min. Order: 1 Set (20 Pieces)</h2>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#d97706] dark:text-[#f59e0b]">Ready-to-Order Institutional Packs</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#111315] dark:text-white">Bulk Packs — Min. Order: 1 Set (20 Pieces)</h2>
           </div>
-          <span id="bulkSetsCount" class="px-3 py-1 rounded-full bg-[#fef3c7] dark:bg-amber-500/15 text-[#b45309] dark:text-amber-300 text-xs font-bold">4 packs</span>
+          <span id="bulkSetsCount" class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/15 text-[#b45309] dark:text-amber-300 text-[11px] font-bold">4 packs</span>
         </div>
-        <div id="bulkSetsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div id="bulkSetsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5"></div>
       </div>
 
       <!-- Scaled & Custom Projects (NO PRICE SHOWN) -->
-      <div id="customProjectsBlock" class="space-y-3.5">
+      <div id="customProjectsBlock" class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1d4ed8] dark:text-[#3b82f6]">Builders, Architects &amp; Infra</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#0f172a] dark:text-white">Scaled &amp; Custom Projects — Priced on Spec</h2>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#059669] dark:text-[#00c853]">Builders, Architects &amp; Infra</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#111315] dark:text-white">Scaled &amp; Custom Projects — Priced on Spec</h2>
           </div>
-          <span id="customProjectsCount" class="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-500/15 text-[#1d4ed8] dark:text-blue-300 text-xs font-bold">2 projects</span>
+          <span id="customProjectsCount" class="px-2.5 py-1 rounded-full bg-[#00ae42]/15 text-[#059669] dark:text-[#4ade80] text-[11px] font-bold">2 projects</span>
         </div>
-        <div id="customProjectsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        <div id="customProjectsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
       </div>
     </section>
 
     <!-- EMPTY STATE -->
-    <div id="emptyState" class="hidden py-12 text-center rounded-2xl bg-white dark:bg-[#131c31] border border-[#e2e8f0] dark:border-[#1e293b]">
-      <p class="text-sm font-semibold text-[#64748b] dark:text-slate-300">No items match your active filters.</p>
-      <button type="button" onclick="resetAllFilters()" class="mt-3 px-4 py-2 rounded-xl bg-[#1d4ed8] text-white text-xs font-bold hover:bg-[#2563eb] transition-colors">
+    <div id="emptyState" class="hidden py-12 text-center rounded-2xl bg-white dark:bg-[#1c1c1f] border border-[#e4e4e7] dark:border-[#2e2e34]">
+      <p class="text-sm font-semibold text-[#52525b] dark:text-[#a1a1aa]">No items match your active filters.</p>
+      <button onclick="resetAllFilters()" class="btn-emerald mt-3 px-4 py-2 rounded-xl text-xs font-bold">
         Reset All Filters
       </button>
     </div>
 
     <!-- FOOTER -->
-    <footer class="pt-5 mt-4 border-t border-[#e2e8f0] dark:border-[#1e293b] text-[11px] text-[#64748b] dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <footer class="pt-4 mt-4 border-t border-[#e4e4e7] dark:border-[#2e2e34] text-[11px] text-[#52525b] dark:text-[#a1a1aa] flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>© 2026 LayerForge Studio · Made With Love In India</p>
       <p>Low-data mobile storefront · 3D models load only on tap</p>
     </footer>
   </main>
 
   <!-- ==================== MOBILE BOTTOM NAVIGATION BAR (< 768px) ==================== -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#131c31]/95 backdrop-blur-md border-t border-[#e2e8f0] dark:border-[#1e293b] px-2 py-1.5 grid grid-cols-4 gap-1">
-    <button type="button" onclick="switchSection('shop')" id="mobNavShop" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold">
-      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l2-5h14l2 5M3 9h18v11a1 1 0 01-1 1H4a1 1 0 01-1-1V9z" /></svg>
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-[#1c1c1f]/95 backdrop-blur-md border-t border-[#e4e4e7] dark:border-[#2e2e34] px-2 py-1.5 grid grid-cols-4 gap-1">
+    <button onclick="switchSection('shop')" id="mobNavShop" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l2-5h14l2 5M3 9h18v11a1 1 0 01-1 1H4a1 1 0 01-1-1V9z"/></svg>
       Shop
     </button>
-    <button type="button" onclick="toggleSidePanel(true)" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#64748b] dark:text-slate-300">
-      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-      Menu
+    <button onclick="switchSection('bulk')" id="mobNavBulk" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4M7 12h10"/></svg>
+      Bulk &amp; Custom
     </button>
-    <button type="button" onclick="switchSection('bulk')" id="mobNavBulk" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold">
-      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 8h4M7 12h10" /></svg>
-      Bulk
+    <button onclick="focusSearch()" class="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#52525b] dark:text-[#a1a1aa]">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      Search
     </button>
-    <button type="button" onclick="toggleCartDrawer(true)" class="relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#64748b] dark:text-slate-300">
-      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" /><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" /></svg>
+    <button onclick="toggleCartDrawer(true)" class="relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#52525b] dark:text-[#a1a1aa]">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
       Cart
-      <span id="mobCartBadge" class="absolute top-0.5 right-4 min-w-[16px] h-4 px-1 rounded-full bg-[#1d4ed8] text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
+      <span id="mobCartBadge" class="absolute top-0.5 right-4 min-w-[16px] h-4 px-1 rounded-full bg-[#00ae42] text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
     </button>
   </nav>
 
-  <!-- ==================== INTERACTIVE "BUILD YOUR PRINT" CUSTOMIZER MODAL ==================== -->
-  <div id="pdpModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/75 backdrop-blur-sm">
-    <div class="w-full sm:max-w-4xl max-h-[94vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white dark:bg-[#131c31] border border-[#e2e8f0] dark:border-[#1e293b] shadow-2xl flex flex-col">
+  <!-- ==================== "BUILD IT YOURSELF" 5-FILAMENT PRODUCT MODAL ==================== -->
+  <div id="pdpModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full sm:max-w-4xl max-h-[94vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white dark:bg-[#1c1c1f] border border-[#e4e4e7] dark:border-[#2e2e34] shadow-2xl flex flex-col">
 
-      <!-- Modal Header -->
-      <div class="px-4 sm:px-6 py-3.5 border-b border-[#e2e8f0] dark:border-[#1e293b] flex items-center justify-between gap-3 sticky top-0 bg-white/95 dark:bg-[#131c31]/95 backdrop-blur-sm z-20">
+      <!-- Modal Top Bar -->
+      <div class="px-4 sm:px-6 py-3.5 border-b border-[#e4e4e7] dark:border-[#2e2e34] flex items-center justify-between gap-3 sticky top-0 bg-white/95 dark:bg-[#1c1c1f]/95 backdrop-blur-sm z-20">
         <div class="min-w-0">
-          <span id="pdpCategory" class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#1d4ed8] dark:text-[#3b82f6]">Category</span>
-          <h3 id="pdpTitle" class="text-sm sm:text-lg font-extrabold text-[#0f172a] dark:text-white truncate">Product Name</h3>
+          <span id="pdpCategory" class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#059669] dark:text-[#00c853]">Category</span>
+          <h3 id="pdpTitle" class="text-sm sm:text-lg font-extrabold text-[#111315] dark:text-white truncate">Product Name</h3>
         </div>
-        <button type="button" onclick="closePdpModal()" aria-label="Close builder" class="p-2 rounded-xl text-slate-500 hover:text-[#0f172a] dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#1e293b]">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        <button onclick="closePdpModal()" aria-label="Close builder" class="p-2 rounded-xl text-[#52525b] dark:text-[#a1a1aa] hover:bg-[#f4f4f5] dark:hover:bg-[#2b2b30] hover:text-[#111315] dark:hover:text-white">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
       <!-- Modal 2-Column Body -->
       <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5">
 
-        <!-- LEFT (5 cols): Studio Preview / Click-to-Load 3D + 5-Star Performance Meters + Owner Tools -->
+        <!-- LEFT COLUMN (5 cols): Preview Stage + 3D + 5-Star Material Performance Meters + Owner Tools -->
         <div class="md:col-span-5 space-y-3.5">
-          <div class="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b]">
-            <button id="tabPhotoBtn" type="button" onclick="setPdpTab('photo')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors">Studio Preview</button>
-            <button id="tab3DBtn" type="button" onclick="setPdpTab('3d')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1">
+          <!-- Photo / 3D Switcher -->
+          <div class="flex items-center gap-1.5 p-1 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34]">
+            <button id="tabPhotoBtn" onclick="setPdpTab('photo')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors">Studio Preview</button>
+            <button id="tab3DBtn" onclick="setPdpTab('3d')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1">
               <span>View in 3D</span>
-              <span id="pdpFileSizeBadge" class="text-[10px] opacity-80">· 210 KB</span>
+              <span id="pdpFileSizeBadge" class="text-[10px] opacity-80">· 240 KB</span>
             </button>
           </div>
 
-          <!-- Studio Photo Pane -->
-          <div id="pdpPhotoPane" class="relative aspect-square rounded-2xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] flex items-center justify-center overflow-hidden">
+          <!-- Live Preview Stage -->
+          <div id="pdpPhotoPane" class="relative aspect-square rounded-2xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] flex items-center justify-center overflow-hidden">
             <div id="pdpColorGlow" class="absolute inset-0 opacity-15 pointer-events-none transition-colors duration-300"></div>
             <div id="pdpVisualContainer" class="relative z-10 w-full h-full flex items-center justify-center p-4"></div>
 
             <div id="pdpLiveTag" class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-              <span id="pdpBuildChip" class="px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#131c31]/95 border border-[#e2e8f0] dark:border-[#1e293b] text-[10px] font-bold text-[#0f172a] dark:text-slate-100 shadow-xs truncate">
-                PLA · Midnight Blue · Raw
+              <span id="pdpBuildChip" class="px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#1c1c1f]/95 border border-[#e4e4e7] dark:border-[#2e2e34] text-[10px] font-bold text-[#111315] dark:text-[#f4f4f5] shadow-xs truncate">
+                PLA · Carbon Black · Raw
               </span>
             </div>
 
-            <button type="button" onclick="setPdpTab('3d')" class="absolute bottom-2.5 right-2.5 z-10 px-3 py-1.5 rounded-full bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-[11px] font-bold shadow-md flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" /></svg>
-              <span id="pdpLoad3DText">View in 3D · 210 KB</span>
+            <button onclick="setPdpTab('3d')" class="btn-emerald absolute bottom-2.5 right-2.5 z-10 px-3 py-1.5 rounded-full text-[11px] font-bold flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
+              <span id="pdpLoad3DText">View in 3D · 240 KB</span>
             </button>
           </div>
 
           <!-- 3D Viewer Pane -->
-          <div id="pdp3DPane" class="hidden relative aspect-square rounded-2xl bg-[#0b1120] border border-[#1e293b] overflow-hidden">
+          <div id="pdp3DPane" class="hidden relative aspect-square rounded-2xl bg-[#121214] border border-[#2e2e34] overflow-hidden">
             <div id="realModelViewerMount" class="hidden w-full h-full"></div>
             <canvas id="pdpCanvas3D" class="canvas-3d w-full h-full block"></canvas>
 
-            <div id="pdp3DLoader" class="absolute inset-0 bg-[#0b1120]/95 flex flex-col items-center justify-center px-8 gap-2.5 z-10">
-              <p id="pdpLoaderText" class="text-xs font-semibold text-blue-200">Fetching compressed 3D mesh...</p>
-              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                <div id="pdpProgressBar" class="h-full bg-[#2563eb] w-0 transition-all duration-150"></div>
+            <div id="pdp3DLoader" class="absolute inset-0 bg-[#121214]/95 flex flex-col items-center justify-center px-8 gap-2.5 z-10">
+              <p id="pdpLoaderText" class="text-xs font-semibold text-emerald-300">Fetching compressed 3D mesh...</p>
+              <div class="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                <div id="pdpProgressBar" class="h-full bg-[#00ae42] w-0 transition-all duration-150"></div>
               </div>
             </div>
 
             <div id="canvas3DControls">
-              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/85 border border-slate-700 text-[10px] text-slate-300 pointer-events-none">
+              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-zinc-900/90 border border-zinc-700 text-[10px] text-zinc-300 pointer-events-none">
                 Drag to rotate 360°
               </span>
               <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1">
-                <button type="button" onclick="zoom3D(0.15)" class="w-7 h-7 rounded-full bg-slate-900/90 hover:bg-[#1d4ed8] border border-slate-700 text-xs font-bold text-white">+</button>
-                <button type="button" onclick="zoom3D(-0.15)" class="w-7 h-7 rounded-full bg-slate-900/90 hover:bg-[#1d4ed8] border border-slate-700 text-xs font-bold text-white">−</button>
-                <button id="pdpWireframeBtn" type="button" onclick="toggleWireframe()" class="px-2.5 h-7 rounded-full bg-slate-900/90 hover:bg-[#1d4ed8] border border-slate-700 text-[10px] font-semibold text-white">Wireframe</button>
+                <button onclick="zoom3D(0.15)" class="w-7 h-7 rounded-full bg-zinc-900/90 hover:bg-[#00ae42] border border-zinc-700 text-xs font-bold text-white transition-colors">+</button>
+                <button onclick="zoom3D(-0.15)" class="w-7 h-7 rounded-full bg-zinc-900/90 hover:bg-[#00ae42] border border-zinc-700 text-xs font-bold text-white transition-colors">−</button>
+                <button id="pdpWireframeBtn" onclick="toggleWireframe()" class="px-2.5 h-7 rounded-full bg-zinc-900/90 hover:bg-[#00ae42] border border-zinc-700 text-[10px] font-semibold text-white transition-colors">Wireframe</button>
               </div>
             </div>
           </div>
 
           <!-- 5-STAR MATERIAL PERFORMANCE METERS -->
-          <div id="pdpPerformanceCard" class="p-3.5 rounded-2xl bg-[#f8fafc] dark:bg-[#1b2640]/70 border border-[#e2e8f0] dark:border-[#1e293b] space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0f172a] dark:text-white">Material Performance</span>
-              <span id="perfMaterialBadge" class="px-2 py-0.5 rounded-full bg-[#1d4ed8] text-white text-[10px] font-bold">PLA</span>
+          <div id="pdpPerformanceCard" class="p-3.5 rounded-2xl bg-[#f4f4f5] dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#111315] dark:text-white">Material Performance</span>
+              <span id="perfMaterialBadge" class="px-2 py-0.5 rounded-full bg-[#00ae42] text-white text-[10px] font-bold">PLA</span>
             </div>
-            <p id="perfMaterialTip" class="text-[11px] font-medium text-[#64748b] dark:text-slate-300"></p>
             <div id="pdpPerformanceMeters" class="space-y-2"></div>
           </div>
 
           <!-- Collapsible Owner Preview Tools -->
-          <details class="rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-dashed border-slate-300 dark:border-slate-700 px-3 py-2 text-xs">
-            <summary class="cursor-pointer font-semibold text-[#64748b] dark:text-slate-300 select-none flex items-center justify-between">
+          <details class="rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-dashed border-zinc-300 dark:border-zinc-700 px-3 py-2 text-xs">
+            <summary class="cursor-pointer font-semibold text-[#52525b] dark:text-[#a1a1aa] select-none flex items-center justify-between">
               <span>Owner Preview Tools (Test Photo / .glb)</span>
-              <span class="text-[10px] text-[#1d4ed8] dark:text-[#3b82f6]">Local</span>
+              <span class="text-[10px] text-[#059669] dark:text-[#00c853] font-bold">Local</span>
             </summary>
-            <div class="pt-2.5 mt-2 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2">
-              <label class="cursor-pointer text-center py-1.5 px-2 rounded-lg bg-white dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#2563eb] text-[11px] font-bold text-[#0f172a] dark:text-white">
-                Upload Photo
-                <input type="file" accept="image/*" class="hidden" onchange="handleLocalPhotoTest(event)" />
-              </label>
-              <label class="cursor-pointer text-center py-1.5 px-2 rounded-lg bg-white dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#2563eb] text-[11px] font-bold text-[#1d4ed8] dark:text-[#3b82f6]">
-                Upload .glb 3D
-                <input type="file" accept=".glb,.gltf" class="hidden" onchange="handleLocalGlbTest(event)" />
-              </label>
+            <div class="pt-2.5 mt-2 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer text-center py-1.5 px-2 rounded-lg bg-white dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34] hover:border-[#00ae42] text-[11px] font-bold text-[#111315] dark:text-white">
+                  Upload Photo
+                  <input type="file" accept="image/*" class="hidden" onchange="handleLocalPhotoTest(event)" />
+                </label>
+                <label class="cursor-pointer text-center py-1.5 px-2 rounded-lg bg-white dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34] hover:border-[#00ae42] text-[11px] font-bold text-[#059669] dark:text-[#00c853]">
+                  Upload .glb 3D
+                  <input type="file" accept=".glb,.gltf" class="hidden" onchange="handleLocalGlbTest(event)" />
+                </label>
+              </div>
             </div>
           </details>
         </div>
 
-        <!-- RIGHT (7 cols): Step-by-Step "Build Your Print" Customizer -->
+        <!-- RIGHT COLUMN (7 cols): Step-by-Step "Build It Yourself" Customizer -->
         <div class="md:col-span-7 flex flex-col justify-between gap-4">
           <div id="pdpRightContent" class="space-y-4"></div>
-          <div id="pdpActions" class="space-y-2 pt-3 border-t border-[#e2e8f0] dark:border-[#1e293b]"></div>
+          <div id="pdpActions" class="space-y-2 pt-3 border-t border-[#e4e4e7] dark:border-[#2e2e34]"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== BARGAIN ENGINE MODAL ==================== -->
-  <div id="bargainModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#131c31] border border-amber-400/50 dark:border-amber-500/40 shadow-2xl overflow-hidden">
+  <!-- ==================== INTERACTIVE BARGAIN NEGOTIATION MODAL ==================== -->
+  <div id="bargainModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#1c1c1f] border border-amber-400/50 dark:border-amber-500/40 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-gradient-to-r from-[#d97706] to-amber-600 text-white flex items-center justify-between">
         <div class="min-w-0">
           <span class="text-[10px] font-bold uppercase tracking-widest text-amber-100">Private Studio Bargain</span>
           <h3 id="bargainTitle" class="text-base font-extrabold truncate">Product Name</h3>
         </div>
-        <button type="button" onclick="closeBargainModal()" aria-label="Close bargain modal" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        <button onclick="closeBargainModal()" aria-label="Close bargain modal" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
       <div class="p-5 space-y-4">
-        <div class="flex items-center justify-between p-3 rounded-xl bg-[#f8fafc] dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b]">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34]">
           <div>
-            <span class="text-[11px] text-[#64748b] dark:text-slate-400 block">Current Price</span>
-            <span id="bargainListedPrice" class="text-lg font-extrabold text-[#0f172a] dark:text-white">₹0</span>
+            <span class="text-[11px] text-[#52525b] dark:text-[#a1a1aa] block">Your Build Price</span>
+            <span id="bargainListedPrice" class="text-lg font-extrabold text-[#111315] dark:text-white">₹0</span>
           </div>
-          <span id="bargainAttemptsBadge" class="px-2.5 py-1 rounded-full bg-[#fef3c7] dark:bg-amber-500/15 text-[#d97706] dark:text-amber-400 text-[11px] font-bold">
+          <span id="bargainAttemptsBadge" class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/15 text-[#b45309] dark:text-amber-300 text-[11px] font-bold">
             3 attempts left
           </span>
         </div>
 
-        <p class="text-xs text-[#64748b] dark:text-slate-300">
-          Name your price in ₹ — if it works for our print studio, we'll unlock your discounted price immediately.
+        <p class="text-xs text-[#52525b] dark:text-[#a1a1aa]">
+          Name your own price in ₹ — if it works for our studio, we'll unlock that discounted price immediately.
         </p>
 
         <div id="bargainChips" class="flex flex-wrap gap-2"></div>
 
         <form onsubmit="submitBargainOffer(event)" class="flex items-center gap-2">
           <div class="relative flex-1">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">₹</span>
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-[#71717a]">₹</span>
             <input
               id="bargainInput"
               type="number"
               min="1"
               required
               placeholder="Enter your offer"
-              class="w-full h-11 pl-8 pr-3 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-sm font-bold text-[#0f172a] dark:text-white focus:outline-none focus:border-[#d97706]"
+              class="w-full h-11 pl-8 pr-3 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-sm font-bold text-[#111315] dark:text-white focus:outline-none focus:border-[#f59e0b]"
             />
           </div>
-          <button id="bargainSubmitBtn" type="submit" class="h-11 px-5 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white text-xs sm:text-sm font-bold transition-colors shrink-0">
+          <button id="bargainSubmitBtn" type="submit" class="h-11 px-5 rounded-xl bg-[#d97706] hover:bg-amber-600 text-white text-xs sm:text-sm font-bold transition-colors shrink-0">
             Make Offer
           </button>
         </form>
@@ -503,64 +562,64 @@
     </div>
   </div>
 
-  <!-- ==================== RAISE QUOTE MODAL ==================== -->
-  <div id="quoteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm">
-    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#131c31] border border-[#e2e8f0] dark:border-[#1e293b] shadow-2xl">
-      <div class="px-5 py-4 bg-[#1e3a8a] text-white flex items-center justify-between sticky top-0 z-10">
+  <!-- ==================== RAISE QUOTE MODAL (B2B / SCALED PROJECTS) ==================== -->
+  <div id="quoteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#1c1c1f] border border-[#e4e4e7] dark:border-[#2e2e34] shadow-2xl">
+      <div class="px-5 py-4 bg-[#18181b] border-b border-[#2e2e34] text-white flex items-center justify-between sticky top-0 z-10">
         <div class="min-w-0">
-          <span class="text-[10px] font-bold uppercase tracking-widest text-blue-200">Formal Quotation Request</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#4ade80]">Formal Quotation Request</span>
           <h3 class="text-base font-extrabold truncate">Raise Quote</h3>
         </div>
-        <button type="button" onclick="closeQuoteModal()" aria-label="Close quotation modal" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        <button onclick="closeQuoteModal()" aria-label="Close quotation modal" class="p-1.5 rounded-lg bg-white/10 hover:bg-[#00ae42] text-white transition-colors shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
       <form id="quoteForm" onsubmit="submitQuoteRequest(event)" class="p-5 space-y-3.5">
         <div>
-          <label class="text-[11px] font-semibold text-[#64748b] dark:text-slate-300 block mb-1">Project / Item Type</label>
-          <input id="qProjectName" type="text" required class="w-full h-10 px-3 rounded-xl bg-slate-100 dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm font-bold focus:outline-none focus:border-[#2563eb]" />
+          <label class="text-[11px] font-semibold text-[#52525b] dark:text-[#a1a1aa] block mb-1">Project / Item Name</label>
+          <input id="qProjectName" type="text" required class="w-full h-10 px-3 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm font-bold focus:outline-none focus:border-[#00ae42]" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="text-[11px] font-semibold text-[#64748b] dark:text-slate-300 block mb-1">Client / Company / School</label>
-            <input id="qClientName" type="text" required placeholder="e.g., Horizon Builders / DPS" class="w-full h-10 px-3 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+            <label class="text-[11px] font-semibold text-[#52525b] dark:text-[#a1a1aa] block mb-1">Client / Company / School</label>
+            <input id="qClientName" type="text" required placeholder="e.g., Horizon Builders / DPS" class="w-full h-10 px-3 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm focus:outline-none focus:border-[#00ae42]" />
           </div>
           <div>
-            <label class="text-[11px] font-semibold text-[#64748b] dark:text-slate-300 block mb-1">Phone / WhatsApp</label>
-            <input id="qPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full h-10 px-3 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+            <label class="text-[11px] font-semibold text-[#52525b] dark:text-[#a1a1aa] block mb-1">Phone / WhatsApp</label>
+            <input id="qPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full h-10 px-3 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm focus:outline-none focus:border-[#00ae42]" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="text-[11px] font-semibold text-[#64748b] dark:text-slate-300 block mb-1">Dimensions / Scale / Qty</label>
-            <input id="qSpec" type="text" required placeholder="e.g., 1:100 scale, ASA OR 10 Sets" class="w-full h-10 px-3 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+            <label class="text-[11px] font-semibold text-[#52525b] dark:text-[#a1a1aa] block mb-1">Scale / Material / Qty</label>
+            <input id="qSpec" type="text" required placeholder="e.g., 1:100 scale, ASA OR 10 Sets" class="w-full h-10 px-3 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm focus:outline-none focus:border-[#00ae42]" />
           </div>
           <div>
-            <label class="text-[11px] font-semibold text-[#64748b] dark:text-slate-300 block mb-1">Target Deadline</label>
-            <input id="qDate" type="date" class="w-full h-10 px-3 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+            <label class="text-[11px] font-semibold text-[#52525b] dark:text-[#a1a1aa] block mb-1">Target Timeline</label>
+            <input id="qDate" type="date" class="w-full h-10 px-3 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm focus:outline-none focus:border-[#00ae42]" />
           </div>
         </div>
         <div>
-          <label class="text-[11px] font-semibold text-[#64748b] dark:text-slate-300 block mb-1">Project Notes</label>
-          <textarea id="qNotes" rows="2" placeholder="Mention finish, removable floors, custom branding, or school workshop details..." class="w-full p-3 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]"></textarea>
+          <label class="text-[11px] font-semibold text-[#52525b] dark:text-[#a1a1aa] block mb-1">Project Notes</label>
+          <textarea id="qNotes" rows="2" placeholder="Mention finish, removable floors, custom branding, or school workshop details..." class="w-full p-3 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm focus:outline-none focus:border-[#00ae42]"></textarea>
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-sm font-bold shadow-xs transition-colors">
+        <button type="submit" class="btn-emerald w-full py-3 rounded-xl text-sm font-bold">
           Generate Quotation Request
         </button>
       </form>
 
       <div id="quoteSuccessView" class="hidden p-5 space-y-4">
-        <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-500/40 space-y-1">
-          <span class="inline-block px-2 py-0.5 rounded-full bg-[#1d4ed8] text-white text-[10px] font-bold">Quote Ready</span>
-          <h4 class="text-sm font-extrabold text-[#0f172a] dark:text-white">Copy &amp; send on WhatsApp for fastest pricing!</h4>
+        <div class="p-4 rounded-xl bg-[#00ae42]/10 border border-[#00ae42]/30 space-y-1">
+          <span class="inline-block px-2 py-0.5 rounded-full bg-[#00ae42] text-white text-[10px] font-bold">Quote Ready</span>
+          <h4 class="text-sm font-extrabold text-[#111315] dark:text-white">Copy &amp; send on WhatsApp for fastest pricing!</h4>
         </div>
-        <pre id="quoteSummaryText" class="p-3.5 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-[11px] text-slate-700 dark:text-slate-300 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+        <pre id="quoteSummaryText" class="p-3.5 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-[11px] text-[#111315] dark:text-zinc-300 whitespace-pre-wrap font-sans leading-relaxed"></pre>
         <div class="flex flex-col sm:flex-row gap-2">
-          <button type="button" onclick="copyQuoteForWhatsApp()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white text-xs font-bold transition-colors">
+          <button type="button" onclick="copyQuoteForWhatsApp()" class="btn-emerald flex-1 py-2.5 px-4 rounded-xl text-xs font-bold">
             Copy Quote for WhatsApp
           </button>
-          <button type="button" onclick="closeQuoteModal()" class="py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-[#1b2640] text-xs font-bold text-slate-700 dark:text-slate-200">
+          <button type="button" onclick="closeQuoteModal()" class="py-2.5 px-4 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] text-xs font-bold text-[#111315] dark:text-zinc-200">
             Done
           </button>
         </div>
@@ -569,45 +628,37 @@
   </div>
 
   <!-- ==================== SLIDE-OUT CART & INDIAN CHECKOUT DRAWER ==================== -->
-  <div id="cartOverlay" class="fixed inset-0 bg-slate-950/60 z-50 hidden backdrop-blur-xs" onclick="toggleCartDrawer(false)"></div>
-  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white dark:bg-[#131c31] border-l border-[#e2e8f0] dark:border-[#1e293b] flex flex-col justify-between translate-x-full transition-transform duration-200 shadow-2xl">
-    <div class="px-5 py-4 border-b border-[#e2e8f0] dark:border-[#1e293b] flex items-center justify-between">
+  <div id="cartOverlay" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-xs" onclick="toggleCartDrawer(false)"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white dark:bg-[#1c1c1f] border-l border-[#e4e4e7] dark:border-[#2e2e34] flex flex-col justify-between translate-x-full transition-transform duration-200 shadow-2xl">
+    <div class="px-5 py-4 border-b border-[#e4e4e7] dark:border-[#2e2e34] flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <h3 id="cartDrawerTitle" class="text-base font-extrabold text-[#0f172a] dark:text-white">Your Cart</h3>
-        <span id="cartSavingsPill" class="hidden px-2 py-0.5 rounded-full bg-[#fef3c7] dark:bg-amber-500/15 text-[#d97706] dark:text-amber-400 text-[10px] font-bold"></span>
+        <h3 id="cartDrawerTitle" class="text-base font-extrabold text-[#111315] dark:text-white">Your Cart</h3>
+        <span id="cartSavingsPill" class="hidden px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/15 text-[#b45309] dark:text-amber-300 text-[10px] font-bold"></span>
       </div>
-      <button type="button" onclick="toggleCartDrawer(false)" aria-label="Close cart" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-[#1e293b]">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+      <button onclick="toggleCartDrawer(false)" aria-label="Close cart" class="p-1.5 rounded-lg text-[#52525b] dark:text-[#a1a1aa] hover:bg-[#f4f4f5] dark:hover:bg-[#2b2b30]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
-    <!-- Step 1: Cart Items + Free Shipping Bar + Pincode -->
+    <!-- Step 1: Cart Items + Pincode -->
     <div id="cartStepView" class="flex-1 flex flex-col min-h-0">
-      <div id="freeShippingBar" class="px-4 py-2 bg-blue-50/80 dark:bg-[#1b2640] border-b border-[#e2e8f0] dark:border-[#1e293b] text-[11px] font-semibold text-[#1d4ed8] dark:text-blue-300 text-center">
-        Add ₹999 for Free Pan-India Shipping
-      </div>
-
       <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
-      <div class="px-4 py-3 border-t border-[#e2e8f0] dark:border-[#1e293b] bg-[#f8fafc] dark:bg-[#0b1120]/60 space-y-2">
-        <label class="text-[11px] font-bold text-[#64748b] dark:text-slate-300 block">Check Indian Pincode Delivery</label>
+      <div class="px-4 py-3 border-t border-[#e4e4e7] dark:border-[#2e2e34] bg-[#f4f4f5] dark:bg-[#232327]/70 space-y-2">
+        <label class="text-[11px] font-bold text-[#52525b] dark:text-[#a1a1aa] block">Check Indian Pincode Delivery</label>
         <div class="flex items-center gap-2">
-          <input id="pincodeInput" type="text" maxlength="6" placeholder="6-digit pincode (e.g. 700141)" class="flex-1 h-9 px-3 rounded-lg bg-white dark:bg-[#131c31] border border-[#e2e8f0] dark:border-[#1e293b] text-xs font-semibold focus:outline-none focus:border-[#2563eb]" />
-          <button type="button" onclick="checkPincode()" class="h-9 px-3.5 rounded-lg bg-[#0f172a] dark:bg-[#1e293b] hover:bg-[#1d4ed8] text-white text-xs font-bold transition-colors">Check</button>
+          <input id="pincodeInput" type="text" maxlength="6" placeholder="6-digit pincode (e.g. 700141)" class="flex-1 h-9 px-3 rounded-lg bg-white dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs font-semibold focus:outline-none focus:border-[#00ae42]" />
+          <button onclick="checkPincode()" class="btn-emerald h-9 px-3.5 rounded-lg text-xs font-bold">Check</button>
         </div>
         <p id="pincodeResult" class="text-[11px] hidden"></p>
       </div>
 
-      <div class="p-4 border-t border-[#e2e8f0] dark:border-[#1e293b] space-y-2.5">
-        <div class="flex items-center justify-between text-xs text-[#64748b] dark:text-slate-400">
-          <span>Shipping</span>
-          <span id="cartShippingText" class="font-bold text-[#0f172a] dark:text-white">₹79</span>
-        </div>
+      <div class="p-4 border-t border-[#e4e4e7] dark:border-[#2e2e34] space-y-3">
         <div class="flex items-center justify-between text-sm">
-          <span class="text-[#64748b] dark:text-slate-400 font-medium">Total</span>
-          <span id="cartSubtotal" class="text-base font-extrabold text-[#0f172a] dark:text-white">₹0</span>
+          <span class="text-[#52525b] dark:text-[#a1a1aa] font-medium">Subtotal</span>
+          <span id="cartSubtotal" class="text-base font-extrabold text-[#111315] dark:text-white">₹0</span>
         </div>
-        <button type="button" onclick="goToCheckoutStep()" class="w-full py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white font-bold text-sm shadow-xs transition-colors">
+        <button onclick="goToCheckoutStep()" class="btn-emerald w-full py-3 rounded-xl font-bold text-sm">
           Proceed to Checkout
         </button>
       </div>
@@ -616,45 +667,45 @@
     <!-- Step 2: Checkout -->
     <form id="checkoutStepView" onsubmit="confirmOrder(event)" class="hidden flex-1 flex-col justify-between min-h-0">
       <div class="flex-1 overflow-y-auto p-4 space-y-3.5">
-        <button type="button" onclick="backToCartStep()" class="text-xs font-bold text-[#1d4ed8] dark:text-[#3b82f6] hover:underline">← Back to Cart</button>
+        <button type="button" onclick="backToCartStep()" class="text-xs font-bold text-[#059669] dark:text-[#00c853] hover:underline">← Back to Cart</button>
         <div>
-          <label class="text-[11px] font-semibold text-[#64748b] dark:text-slate-300 block mb-1">Full Name</label>
-          <input id="chkName" type="text" required placeholder="Your full name" class="w-full h-10 px-3 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+          <label class="text-[11px] font-semibold text-[#52525b] dark:text-[#a1a1aa] block mb-1">Full Name</label>
+          <input id="chkName" type="text" required placeholder="Your full name" class="w-full h-10 px-3 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm focus:outline-none focus:border-[#00ae42]" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="text-[11px] font-semibold text-[#64748b] dark:text-slate-300 block mb-1">Phone (WhatsApp)</label>
-            <input id="chkPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full h-10 px-3 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+            <label class="text-[11px] font-semibold text-[#52525b] dark:text-[#a1a1aa] block mb-1">Phone (WhatsApp)</label>
+            <input id="chkPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full h-10 px-3 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm focus:outline-none focus:border-[#00ae42]" />
           </div>
           <div>
-            <label class="text-[11px] font-semibold text-[#64748b] dark:text-slate-300 block mb-1">Pincode</label>
-            <input id="chkPincode" type="text" maxlength="6" required placeholder="700141" class="w-full h-10 px-3 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]" />
+            <label class="text-[11px] font-semibold text-[#52525b] dark:text-[#a1a1aa] block mb-1">Pincode</label>
+            <input id="chkPincode" type="text" maxlength="6" required placeholder="700141" class="w-full h-10 px-3 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm focus:outline-none focus:border-[#00ae42]" />
           </div>
         </div>
         <div>
-          <label class="text-[11px] font-semibold text-[#64748b] dark:text-slate-300 block mb-1">Shipping Address</label>
-          <textarea id="chkAddress" rows="2" required placeholder="House/Flat, Street, Landmark, City, State" class="w-full p-3 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs sm:text-sm focus:outline-none focus:border-[#2563eb]"></textarea>
+          <label class="text-[11px] font-semibold text-[#52525b] dark:text-[#a1a1aa] block mb-1">Shipping Address</label>
+          <textarea id="chkAddress" rows="2" required placeholder="House/Flat, Street, Landmark, City, State" class="w-full p-3 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs sm:text-sm focus:outline-none focus:border-[#00ae42]"></textarea>
         </div>
-        <div class="p-3 rounded-xl bg-blue-50 dark:bg-[#1b2640] border border-blue-200 dark:border-[#1e293b] space-y-1">
-          <p class="text-xs font-bold text-[#1d4ed8] dark:text-[#3b82f6]">Payment: Razorpay (UPI / Cards / Netbanking)</p>
-          <p class="text-[11px] text-[#64748b] dark:text-slate-400">100% secure checkout · Demo mode (no real charge).</p>
+        <div class="p-3 rounded-xl bg-[#00ae42]/10 border border-[#00ae42]/30 space-y-1">
+          <p class="text-xs font-bold text-[#059669] dark:text-[#4ade80]">Payment: Razorpay (UPI / Cards / Netbanking)</p>
+          <p class="text-[11px] text-[#52525b] dark:text-[#a1a1aa]">Demo mode — no real charge will be made.</p>
         </div>
       </div>
 
-      <div class="p-4 border-t border-[#e2e8f0] dark:border-[#1e293b] space-y-2.5">
+      <div class="p-4 border-t border-[#e4e4e7] dark:border-[#2e2e34] space-y-2.5">
         <div class="flex items-center justify-between text-sm">
-          <span class="text-[#64748b] dark:text-slate-400">Total Payable</span>
-          <span id="checkoutTotal" class="text-base font-extrabold text-[#0f172a] dark:text-white">₹0</span>
+          <span class="text-[#52525b] dark:text-[#a1a1aa]">Total Payable</span>
+          <span id="checkoutTotal" class="text-base font-extrabold text-[#111315] dark:text-white">₹0</span>
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white font-bold text-sm shadow-xs transition-colors">
+        <button type="submit" class="btn-emerald w-full py-3 rounded-xl font-bold text-sm">
           Pay via UPI / Razorpay (Demo)
         </button>
       </div>
     </form>
   </aside>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200 whitespace-nowrap max-w-[92vw] truncate"></div>
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#18181b] dark:bg-[#00ae42] text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200 whitespace-nowrap max-w-[92vw] truncate"></div>
 
   <script>
     /**
@@ -664,10 +715,8 @@
      * Paste your compressed .glb 3D model URL into `modelUrl: ""`
      * ============================================================================
      */
-    const ALL_MATERIALS = ['PLA', 'PETG', 'ABS', 'ASA', 'TPU'];
-
     const PRODUCTS = [
-      // ==================== 1. SHOP (8 INDIVIDUAL CUSTOMIZABLE PRODUCTS) ====================
+      // ==================== 1. SHOP (8 B2C CUSTOMIZABLE ITEMS) ====================
       {
         id: 'shop-1',
         type: 'shop',
@@ -675,7 +724,7 @@
         category: 'Candle & Soap Moulds',
         price: 349,
         bargainEnabled: true,
-        minBargainPrice: 279,
+        minBargainPrice: 269,
         defaultMaterial: 'PETG',
         materials: ['PLA', 'PETG', 'ABS', 'ASA', 'TPU'],
         dims: '65 × 65 × 28 mm',
@@ -713,7 +762,7 @@
         category: 'Candle & Soap Moulds',
         price: 399,
         bargainEnabled: true,
-        minBargainPrice: 319,
+        minBargainPrice: 310,
         defaultMaterial: 'TPU',
         materials: ['PLA', 'PETG', 'ABS', 'ASA', 'TPU'],
         dims: '85 × 55 × 32 mm',
@@ -723,7 +772,7 @@
         modelUrl: '',
         shape: 'box',
         motif: 'oval',
-        desc: 'Ergonomic oval cavity with sharp recessed botanical leaf relief for cold-process and melt-and-pour soap makers.'
+        desc: 'Ergonomic oval cavity with sharp recessed botanical leaf relief. Great in flexible TPU for easy soap release.'
       },
       {
         id: 'shop-4',
@@ -732,7 +781,7 @@
         category: 'Desk Organisers',
         price: 649,
         bargainEnabled: true,
-        minBargainPrice: 519,
+        minBargainPrice: 499,
         defaultMaterial: 'PLA',
         materials: ['PLA', 'PETG', 'ABS', 'ASA', 'TPU'],
         dims: '168 × 126 × 42 mm',
@@ -770,7 +819,7 @@
         category: 'Cosplay & Props',
         price: 1299,
         bargainEnabled: true,
-        minBargainPrice: 1039,
+        minBargainPrice: 999,
         defaultMaterial: 'ABS',
         materials: ['PLA', 'PETG', 'ABS', 'ASA', 'TPU'],
         dims: '195 × 140 × 85 mm',
@@ -804,7 +853,7 @@
       {
         id: 'shop-8',
         type: 'shop',
-        name: 'Geometric Outdoor Planter Mould',
+        name: 'Outdoor UV-Safe Succulent Planter',
         category: 'Solutions',
         price: 449,
         bargainEnabled: false,
@@ -818,7 +867,7 @@
         modelUrl: '',
         shape: 'octa',
         motif: 'hex',
-        desc: 'Reusable faceted planter mould suitable for concrete, jesmonite, or plaster of paris tabletop & balcony planters.'
+        desc: 'Faceted geometric planter built for balconies and sunlit windowsills. Recommended in ASA for 5/5 UV life.'
       },
 
       // ==================== 2A. BULK PACKS (MIN. ORDER: 1 SET = 20 PIECES) ====================
@@ -843,7 +892,7 @@
       {
         id: 'bulk-2',
         type: 'bulk_set',
-        name: 'POP Figurine + Paint Kit',
+        name: 'Plaster of Paris Figurine + Paint Kit',
         category: 'POP Paint Kits',
         audience: 'Schools, Art Workshops & Return Gifts',
         piecesPerSet: 20,
@@ -856,7 +905,7 @@
         modelUrl: '',
         shape: 'octa',
         motif: 'paint',
-        desc: 'Smooth Plaster of Paris figurines cast from our 3D moulds, packed with 6 acrylic colours, brush, and take-home box.'
+        desc: 'Smooth POP figurines cast from our 3D moulds, packed with 6 acrylic colours, brush, and take-home box.'
       },
       {
         id: 'bulk-3',
@@ -879,7 +928,7 @@
       {
         id: 'bulk-4',
         type: 'bulk_set',
-        name: 'Wholesale Candle & Soap Moulds',
+        name: 'Wholesale Silicone-Ready Candle Moulds',
         category: 'Wholesale Moulds',
         audience: 'D2C Candle & Soap Brands',
         piecesPerSet: 20,
@@ -928,65 +977,68 @@
       }
     ];
 
-    // ==================== 5-FILAMENT PERFORMANCE SPECS ====================
+    // ==================== 5-FILAMENT ENGINEERING MATRIX ====================
     const MATERIALS = {
       PLA: {
         name: 'PLA',
         tag: 'Budget',
         delta: 0,
-        tip: 'PLA: Best for crisp detail, indoor decor & budget-friendly prints.',
+        short: 'Crisp detail, indoor use',
         scores: { strength: 3, heat: 2, uv: 2, water: 3, detail: 5 }
       },
       PETG: {
         name: 'PETG',
         tag: 'Balanced',
         delta: 80,
-        tip: 'PETG: Great all-rounder — tough, water-safe & higher heat tolerance.',
+        short: 'Water & heat resistant',
         scores: { strength: 4, heat: 4, uv: 4, water: 5, detail: 4 }
       },
       ABS: {
         name: 'ABS',
         tag: 'Heavy-Duty',
         delta: 150,
-        tip: 'ABS: Maximum structural rigidity & high heat resistance for tough parts.',
-        scores: { strength: 5, heat: 5, uv: 3, water: 4, detail: 3 }
+        short: 'Max strength & heatproof',
+        scores: { strength: 5, heat: 5, uv: 4, water: 4, detail: 3 }
       },
       ASA: {
         name: 'ASA',
         tag: 'Outdoor King',
         delta: 180,
-        tip: 'ASA: Outdoor & UV King — weatherproof, sun-proof & high heat resistance.',
+        short: 'UV-proof, sun & weather',
         scores: { strength: 5, heat: 5, uv: 5, water: 5, detail: 4 }
       },
       TPU: {
         name: 'TPU',
-        tag: 'Flexible',
+        tag: 'Flexible 95A',
         delta: 200,
-        tip: 'TPU: Flexible & Impact-Proof — rubber-like bounce, ideal for easy demoulding.',
-        scores: { strength: 4, heat: 3, uv: 4, water: 5, detail: 3 }
+        short: 'Rubber-like, shockproof',
+        scores: { strength: 5, heat: 3, uv: 4, water: 5, detail: 3 }
       }
     };
 
+    const MATERIAL_KEYS = ['PLA', 'PETG', 'ABS', 'ASA', 'TPU'];
+
     const COLOR_SWATCHES = [
-      { id: 'midnight',   name: 'Midnight Blue',  hex: '#1e3a8a' },
-      { id: 'black',      name: 'Matte Black',    hex: '#18181b' },
-      { id: 'ivory',      name: 'Ivory White',    hex: '#f5f5f4' },
-      { id: 'terracotta', name: 'Terracotta Red', hex: '#dc2626' },
-      { id: 'slate',      name: 'Slate Gray',     hex: '#475569' }
+      { id: 'carbon',     name: 'Carbon Black',  hex: '#18181b' },
+      { id: 'emerald',    name: 'Emerald Green', hex: '#00ae42' },
+      { id: 'ivory',      name: 'Studio Ivory',  hex: '#f4f4f5' },
+      { id: 'slate',      name: 'Graphite Grey', hex: '#52525b' },
+      { id: 'crimson',    name: 'Crimson Red',   hex: '#dc2626' },
+      { id: 'terracotta', name: 'Terracotta',    hex: '#ea580c' }
     ];
 
     const FINISHES = {
-      raw: { name: 'Raw 3D Print', delta: 0, extraDays: 0, desc: 'Authentic matte look with subtle layer lines · Ships in 48 hrs' },
-      glossy: { name: 'Smooth & Glossy', delta: 200, extraDays: 2, desc: 'Hand-sanded & clear-coated · Zero layer lines · +2 days dispatch' }
+      raw:    { name: 'Raw 3D Print',    delta: 0,   extraDays: 0, desc: 'Authentic matte texture with subtle layer lines · Fastest dispatch' },
+      glossy: { name: 'Smooth & Glossy', delta: 200, extraDays: 2, desc: 'Hand-sanded, primed & clear-coated · Zero layer lines · +2 days' }
     };
 
     const WALL_STRENGTHS = {
-      standard: { name: 'Standard', delta: 0, desc: 'Lightweight & sturdy' },
-      heavy: { name: 'Heavy-Duty Solid', delta: 100, desc: 'Thick reinforced walls' }
+      standard: { name: 'Standard Hollow',  delta: 0,   desc: 'Lightweight & sturdy' },
+      heavy:    { name: 'Heavy-Duty Solid', delta: 100, desc: 'Thick walls for heavy loads' }
     };
 
     const SHOP_CATEGORIES = [
-      'All',
+      'All Products',
       'Candle & Soap Moulds',
       'Desk Organisers',
       'Figurines',
@@ -994,13 +1046,13 @@
       'Solutions'
     ];
 
-    // ==================== APP STATE ====================
+    // ==================== STATE ====================
     let currentSection = 'shop';
-    let activeCategory = 'All';
+    let activeCategory = 'All Products';
     let searchQuery = '';
-    let selectedMaterialFilter = 'All'; // 'All' | 'PLA' | 'PETG' | 'ABS' | 'ASA' | 'TPU'
+    let filterMaterial = 'All';
     let filterBargainOnly = false;
-    let sortOrder = 'featured'; // 'featured' | 'price-asc' | 'price-desc'
+    let sortOrder = 'featured';
 
     let unlockedBargains = JSON.parse(localStorage.getItem('lf_bargains') || '{}');
     let bargainAttempts = {};
@@ -1012,8 +1064,8 @@
     let buildState = {
       material: 'PLA',
       colorMode: 'single',
-      primaryColor: 'midnight',
-      accentColor: 'ivory',
+      primaryColor: 'carbon',
+      accentColor: 'emerald',
       finish: 'raw',
       wall: 'standard'
     };
@@ -1022,66 +1074,66 @@
     let lastQuoteSummary = '';
     let toastTimer = null;
 
-    // ==================== RELATABLE INLINE SVG ICONS ====================
+    // ==================== RELATABLE CATEGORY & METER SVG ICONS ====================
     function getCategoryIcon(cat) {
       const icons = {
-        'All': `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        'All Products': `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
         'Candle & Soap Moulds': `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1.5 2 3 3.5 3 5.5a3 3 0 11-6 0C9 5.5 10.5 4 12 2z"/><rect x="8" y="11" width="8" height="10" rx="1.5"/><path d="M8 15h8"/></svg>`,
         'Desk Organisers': `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M9 10V5a1 1 0 011-1h4a1 1 0 011 1v5M7 10V7M17 10V6M9 15h6"/></svg>`,
         'Figurines': `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 20h10M9 20l1-5-2-2 1-5 3-3 3 1 1 3-2 2 1 4 1 5"/><circle cx="13" cy="8" r="0.8" fill="currentColor"/></svg>`,
         'Cosplay & Props': `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a8 8 0 00-8 8v5l4 3h8l4-3v-5a8 8 0 00-8-8z"/><path d="M7 12h10l-1.5 3h-7L7 12z"/></svg>`,
         'Solutions': `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>`
       };
-      return icons[cat] || icons['All'];
+      return icons[cat] || icons['All Products'];
     }
 
     function getMetricIcon(key) {
       const map = {
-        strength: `<svg class="w-3.5 h-3.5 text-[#1d4ed8] dark:text-[#3b82f6] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15c0-4 2-7 5-7 2 0 3 1.5 3 3h2a3 3 0 013 3c0 3-2.5 5-6 5H9a3 3 0 01-3-4z"/><path d="M9 12c1-1 2.5-1 3.5 0"/></svg>`,
-        heat: `<svg class="w-3.5 h-3.5 text-[#d97706] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/></svg>`,
-        uv: `<svg class="w-3.5 h-3.5 text-[#d97706] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
-        water: `<svg class="w-3.5 h-3.5 text-[#2563eb] dark:text-[#3b82f6] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>`,
-        detail: `<svg class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>`
+        strength: `<svg class="w-3.5 h-3.5 text-[#059669] dark:text-[#00c853] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15c0-4 2-7 5-7 2 0 3 1.5 3 3h2a3 3 0 013 3c0 3-2.5 5-6 5H9a3 3 0 01-3-4z"/><path d="M9 12c1-1 2.5-1 3.5 0"/></svg>`,
+        heat: `<svg class="w-3.5 h-3.5 text-[#d97706] dark:text-[#f59e0b] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/></svg>`,
+        uv: `<svg class="w-3.5 h-3.5 text-[#d97706] dark:text-[#fbbf24] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
+        water: `<svg class="w-3.5 h-3.5 text-[#059669] dark:text-[#34d399] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>`,
+        detail: `<svg class="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>`
       };
       return map[key] || '';
     }
 
-    function renderMiniDots(score, colorClass) {
+    function renderMiniStars(score, colorClass = 'text-[#00ae42]') {
       let html = '<span class="inline-flex items-center gap-0.5">';
       for (let i = 1; i <= 5; i++) {
-        html += `<span class="w-1.5 h-1.5 rounded-full ${i <= score ? 'bg-current ' + colorClass : 'bg-slate-200 dark:bg-slate-700'}"></span>`;
+        html += `<span class="w-1.5 h-1.5 rounded-full ${i <= score ? 'bg-current ' + colorClass : 'bg-zinc-300 dark:bg-zinc-700'}"></span>`;
       }
       return html + '</span>';
     }
 
-    function getMotifSVG(motif, accent = 'blue') {
-      const colorClass = accent === 'amber' ? 'text-[#d97706] dark:text-amber-400' : 'text-[#1d4ed8] dark:text-[#3b82f6]';
+    function getMotifSVG(motif, accent = 'emerald') {
+      const colorClass = accent === 'amber' ? 'text-[#d97706] dark:text-[#f59e0b]' : 'text-[#059669] dark:text-[#00c853]';
       const map = {
-        flower: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="60" cy="36" rx="12" ry="19"/><ellipse cx="60" cy="84" rx="12" ry="19"/><ellipse cx="36" cy="60" rx="19" ry="12"/><ellipse cx="84" cy="60" rx="19" ry="12"/><circle cx="60" cy="60" r="8"/></g></svg>`,
-        pillar: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="36" y="24" width="48" height="72" rx="9"/><line x1="48" y1="24" x2="48" y2="96"/><line x1="60" y1="24" x2="60" y2="96"/><line x1="72" y1="24" x2="72" y2="96"/></g></svg>`,
-        oval: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="60" cy="60" rx="36" ry="22"/><ellipse cx="60" cy="60" rx="24" ry="13" stroke-dasharray="4 4"/></g></svg>`,
-        grid: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="22" y="30" width="76" height="60" rx="6"/><line x1="22" y1="50" x2="98" y2="50"/><line x1="47" y1="30" x2="47" y2="90"/><line x1="73" y1="30" x2="73" y2="90"/></g></svg>`,
-        figurine: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="60" cy="34" r="11"/><path d="M40 94l6-30-10-8 10-12h28l10 12-10 8 6 30"/><line x1="30" y1="94" x2="90" y2="94"/></g></svg>`,
-        shield: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M60 22l28 11v23c0 19-12 34-28 42-16-8-28-23-28-42V33l28-11z"/><path d="M46 54l14 10 14-10"/></g></svg>`,
-        clamp: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M32 34h56v16H48v20h40v16H32V34z"/><circle cx="72" cy="78" r="5"/></g></svg>`,
-        hex: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="60,24 90,42 90,78 60,96 30,78 30,42"/><polygon points="60,40 76,50 76,70 60,80 44,70 44,50" opacity="0.65"/></g></svg>`,
-        building: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="26" y="34" width="32" height="62" rx="2"/><rect x="58" y="20" width="36" height="76" rx="2"/><path d="M36 46h12M36 58h12M36 70h12M68 34h16M68 46h16M68 58h16M68 70h16"/><line x1="16" y1="96" x2="104" y2="96"/></g></svg>`,
-        topo: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 82l24-30 22 18 18-28 20 40H18z"/><path d="M26 94h68" stroke-dasharray="4 4"/></g></svg>`,
-        gears: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="48" cy="54" r="16"/><circle cx="48" cy="54" r="6"/><circle cx="78" cy="74" r="12"/><circle cx="78" cy="74" r="4"/></g></svg>`,
-        paint: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M60 24c-20 0-36 14-36 32 0 16 12 28 28 28h6c5 0 8-3 8-7 0-3-2-5-2-8 0-4 3-7 7-7h9c9 0 16-7 16-16 0-12-16-22-36-22z"/><circle cx="42" cy="50" r="3" fill="currentColor"/><circle cx="56" cy="40" r="3" fill="currentColor"/><circle cx="72" cy="46" r="3" fill="currentColor"/></g></svg>`,
-        card: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="22" y="30" width="76" height="60" rx="6"/><path d="M22 36l38 26 38-26"/><circle cx="60" cy="64" r="8"/></g></svg>`
+        flower: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><circle cx="60" cy="60" r="10" fill="currentColor" opacity="0.2"/><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="60" cy="36" rx="13" ry="20"/><ellipse cx="60" cy="84" rx="13" ry="20"/><ellipse cx="36" cy="60" rx="20" ry="13"/><ellipse cx="84" cy="60" rx="20" ry="13"/><circle cx="60" cy="60" r="9"/></g></svg>`,
+        pillar: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="34" y="22" width="52" height="76" rx="10"/><line x1="46" y1="22" x2="46" y2="98"/><line x1="60" y1="22" x2="60" y2="98"/><line x1="74" y1="22" x2="74" y2="98"/></g></svg>`,
+        oval: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="60" cy="60" rx="38" ry="24"/><ellipse cx="60" cy="60" rx="26" ry="14" stroke-dasharray="4 4"/></g></svg>`,
+        grid: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="28" width="80" height="64" rx="6"/><line x1="20" y1="50" x2="100" y2="50"/><line x1="46" y1="28" x2="46" y2="92"/><line x1="74" y1="28" x2="74" y2="92"/></g></svg>`,
+        figurine: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="34" r="12"/><path d="M40 94l6-30-10-8 10-12h28l10 12-10 8 6 30"/><line x1="30" y1="94" x2="90" y2="94"/></g></svg>`,
+        shield: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 20l30 12v24c0 20-13 35-30 44-17-9-30-24-30-44V32l30-12z"/><path d="M46 54l14 10 14-10"/></g></svg>`,
+        clamp: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M32 34h56v16H48v20h40v16H32V34z"/><circle cx="72" cy="78" r="5"/></g></svg>`,
+        hex: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><polygon points="60,24 90,42 90,78 60,96 30,78 30,42"/><polygon points="60,40 76,50 76,70 60,80 44,70 44,50" opacity="0.65"/></g></svg>`,
+        building: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="26" y="34" width="32" height="62" rx="2"/><rect x="58" y="20" width="36" height="76" rx="2"/><path d="M36 46h12M36 58h12M36 70h12M68 34h16M68 46h16M68 58h16M68 70h16"/><line x1="16" y1="96" x2="104" y2="96"/></g></svg>`,
+        topo: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M18 82l24-30 22 18 18-28 20 40H18z"/><path d="M26 94h68" stroke-dasharray="4 4"/></g></svg>`,
+        gears: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="48" cy="54" r="16"/><circle cx="48" cy="54" r="6"/><circle cx="78" cy="74" r="12"/><circle cx="78" cy="74" r="4"/></g></svg>`,
+        paint: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 24c-20 0-36 14-36 32 0 16 12 28 28 28h6c5 0 8-3 8-7 0-3-2-5-2-8 0-4 3-7 7-7h9c9 0 16-7 16-16 0-12-16-22-36-22z"/><circle cx="42" cy="50" r="3" fill="currentColor"/><circle cx="56" cy="40" r="3" fill="currentColor"/><circle cx="72" cy="46" r="3" fill="currentColor"/></g></svg>`,
+        card: `<svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 ${colorClass}"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="22" y="30" width="76" height="60" rx="6"/><path d="M22 36l38 26 38-26"/><circle cx="60" cy="64" r="8"/></g></svg>`
       };
       return map[motif] || map.hex;
     }
 
-    function renderProductVisual(product, accent = 'blue') {
+    function renderProductVisual(product, accent = 'emerald') {
       if (product.image) {
         return `<img src="${product.image}" alt="${product.name}" loading="lazy" class="w-full h-full object-cover" onerror="this.outerHTML=\`${getMotifSVG(product.motif, accent).replace(/"/g, '&quot;')}\`" />`;
       }
       return getMotifSVG(product.motif, accent);
     }
 
-    // ==================== LIGHT / DARK THEME TOGGLE ====================
+    // ==================== THEME TOGGLE ====================
     function syncThemeUI(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
       document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
@@ -1115,27 +1167,27 @@
 
     function renderSidePanel() {
       const catHTML = SHOP_CATEGORIES.map(cat => {
-        const label = cat === 'All' ? 'All Products' : cat;
         const active = currentSection === 'shop' && activeCategory === cat;
         return `
-          <button type="button" onclick="selectCategory('${cat}'); toggleSidePanel(false);" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
+          <button onclick="selectCategory('${cat}'); toggleSidePanel(false);" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
             active
-              ? 'bg-blue-50 dark:bg-blue-950/60 text-[#1d4ed8] dark:text-[#3b82f6] font-bold'
-              : 'text-[#64748b] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1b2640]'
+              ? 'bg-[#00ae42] text-white font-bold shadow-xs'
+              : 'text-[#52525b] dark:text-[#a1a1aa] hover:bg-[#00ae42] hover:text-white'
           }">
             ${getCategoryIcon(cat)}
-            <span class="truncate">${label}</span>
+            <span class="truncate">${cat}</span>
           </button>
         `;
       }).join('');
 
-      const matPills = ['All', ...ALL_MATERIALS].map(m => {
-        const active = selectedMaterialFilter === m;
+      const matOptions = ['All', ...MATERIAL_KEYS];
+      const matHTML = matOptions.map(m => {
+        const active = filterMaterial === m;
         return `
-          <button type="button" onclick="setMaterialFilter('${m}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-colors ${
+          <button onclick="setMaterialFilter('${m}'); toggleSidePanel(false);" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all ${
             active
-              ? 'bg-[#1d4ed8] text-white border-[#1d4ed8]'
-              : 'bg-[#f8fafc] dark:bg-[#0b1120] text-[#0f172a] dark:text-slate-200 border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#2563eb]'
+              ? 'bg-[#00ae42] text-white border border-[#00c853]'
+              : 'pill-emerald'
           }">
             ${m}
           </button>
@@ -1143,59 +1195,57 @@
       }).join('');
 
       const sortOptions = [
-        { id: 'featured', label: 'Featured' },
-        { id: 'price-asc', label: 'Cheapest to Highest' },
-        { id: 'price-desc', label: 'Highest to Cheapest' }
-      ].map(opt => {
-        const active = sortOrder === opt.id;
-        return `
-          <button type="button" onclick="setSortOrder('${opt.id}'); toggleSidePanel(false);" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
-            active
-              ? 'bg-blue-50 dark:bg-blue-950/60 text-[#1d4ed8] dark:text-[#3b82f6] font-bold'
-              : 'text-[#64748b] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1b2640]'
-          }">
-            ${active ? '✓ ' : ''}${opt.label}
-          </button>
-        `;
-      }).join('');
+        { val: 'featured', label: 'Featured' },
+        { val: 'price-asc', label: 'Price: Cheapest to Highest' },
+        { val: 'price-desc', label: 'Price: Highest to Cheapest' }
+      ];
+      const sortHTML = sortOptions.map(o => `
+        <button onclick="setSortOrder('${o.val}'); toggleSidePanel(false);" class="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+          sortOrder === o.val
+            ? 'bg-[#00ae42]/15 text-[#059669] dark:text-[#4ade80] font-bold'
+            : 'text-[#52525b] dark:text-[#a1a1aa] hover:bg-[#f4f4f5] dark:hover:bg-[#232327]'
+        }">
+          ${sortOrder === o.val ? '✓ ' : ''}${o.label}
+        </button>
+      `).join('');
 
       document.getElementById('sidePanelContent').innerHTML = `
         <div class="space-y-1.5">
-          <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Shop by Category</p>
-          <div class="space-y-0.5">${catHTML}</div>
+          <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-[#71717a]">Shop by Category</p>
+          <div class="space-y-1">${catHTML}</div>
         </div>
 
-        <div class="border-t border-[#e2e8f0] dark:border-[#1e293b] pt-3.5 space-y-2">
-          <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Filter by Material</p>
-          <div class="flex flex-wrap gap-1.5 px-1">${matPills}</div>
+        <div class="border-t border-[#e4e4e7] dark:border-[#2e2e34] pt-3.5 space-y-2">
+          <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-[#71717a]">Filter by Material</p>
+          <div class="flex flex-wrap gap-1.5">${matHTML}</div>
         </div>
 
-        <div class="border-t border-[#e2e8f0] dark:border-[#1e293b] pt-3.5">
-          <label class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#fef3c7]/70 dark:bg-amber-500/10 border border-amber-300/70 dark:border-amber-500/30 cursor-pointer">
+        <div class="border-t border-[#e4e4e7] dark:border-[#2e2e34] pt-3.5">
+          <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 cursor-pointer">
             <span class="text-xs font-bold text-[#b45309] dark:text-amber-300">Bargain Eligible Only</span>
-            <input type="checkbox" ${filterBargainOnly ? 'checked' : ''} onchange="toggleBargainFilter()" class="w-4 h-4 rounded border-amber-400 text-[#d97706] focus:ring-[#d97706]" />
+            <input type="checkbox" ${filterBargainOnly ? 'checked' : ''} onchange="toggleBargainFilter(); toggleSidePanel(false);" class="rounded border-amber-400 text-[#d97706] focus:ring-[#d97706]" />
           </label>
         </div>
 
-        <div class="border-t border-[#e2e8f0] dark:border-[#1e293b] pt-3.5 space-y-1">
-          <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Sort By</p>
-          <div class="space-y-0.5">${sortOptions}</div>
+        <div class="border-t border-[#e4e4e7] dark:border-[#2e2e34] pt-3.5 space-y-1">
+          <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-[#71717a]">Sort By</p>
+          ${sortHTML}
         </div>
 
-        <div class="border-t border-[#e2e8f0] dark:border-[#1e293b] pt-3.5 space-y-1.5">
-          <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Bulk &amp; Custom</p>
-          <button type="button" onclick="switchSection('bulk'); toggleSidePanel(false);" class="w-full text-left px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#1b2640] hover:bg-slate-200 dark:hover:bg-[#243252] text-xs font-bold text-[#0f172a] dark:text-white transition-colors">
+        <div class="border-t border-[#e4e4e7] dark:border-[#2e2e34] pt-3.5 space-y-2">
+          <p class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-[#71717a]">Bulk &amp; Custom</p>
+          <button onclick="switchSection('bulk'); toggleSidePanel(false);" class="pill-emerald w-full text-left px-3 py-2 rounded-xl text-xs font-bold">
             Bulk Packs (Min. 1 Set / 20 pcs)
           </button>
-          <button type="button" onclick="openQuoteModal('Custom 3D Print Project'); toggleSidePanel(false);" class="w-full text-left px-3 py-2 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-xs font-bold text-white transition-colors">
-            Raise Custom Quote →
+          <button onclick="openQuoteModal('Custom 3D Print Project'); toggleSidePanel(false);" class="btn-emerald w-full text-left px-3 py-2 rounded-xl text-xs font-bold">
+            Raise a Custom Quote →
           </button>
         </div>
       `;
     }
 
     function setMaterialFilter(m) {
-      selectedMaterialFilter = m;
+      filterMaterial = m;
       if (currentSection !== 'shop') currentSection = 'shop';
       renderSidePanel();
       renderCatalog();
@@ -1208,18 +1258,18 @@
       renderCatalog();
     }
 
-    function setSortOrder(order) {
-      sortOrder = order;
+    function setSortOrder(val) {
+      sortOrder = val;
       const sel = document.getElementById('sortSelect');
-      if (sel) sel.value = order;
+      if (sel) sel.value = val;
       renderSidePanel();
       renderCatalog();
     }
 
     function resetAllFilters() {
-      activeCategory = 'All';
+      activeCategory = 'All Products';
       searchQuery = '';
-      selectedMaterialFilter = 'All';
+      filterMaterial = 'All';
       filterBargainOnly = false;
       sortOrder = 'featured';
       document.getElementById('searchInput').value = '';
@@ -1229,9 +1279,15 @@
       renderCatalog();
     }
 
-    // ==================== SECTION & CATEGORY SWITCHING ====================
+    function focusSearch() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => document.getElementById('searchInput').focus(), 200);
+    }
+
+    // ==================== SECTION SWITCHING ====================
     function switchSection(section) {
       currentSection = section;
+      if (section === 'shop' && !SHOP_CATEGORIES.includes(activeCategory)) activeCategory = 'All Products';
       updateSectionUI();
       renderSidePanel();
       renderPills();
@@ -1256,33 +1312,32 @@
       const btnBulk = document.getElementById('btnSectionBulk');
       if (btnShop && btnBulk) {
         btnShop.className = isShop
-          ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-[#1d4ed8] text-white shadow-xs transition-all'
-          : 'px-4 py-1.5 rounded-full text-xs font-bold text-[#64748b] dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white transition-all';
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#00ae42] text-white shadow-xs transition-all'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold text-[#52525b] dark:text-[#a1a1aa] hover:text-[#111315] dark:hover:text-white transition-all';
         btnBulk.className = !isShop
-          ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-[#d97706] text-white shadow-xs transition-all'
-          : 'px-4 py-1.5 rounded-full text-xs font-bold text-[#64748b] dark:text-slate-300 hover:text-[#0f172a] dark:hover:text-white transition-all';
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#d97706] text-white shadow-xs transition-all'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold text-[#52525b] dark:text-[#a1a1aa] hover:text-[#111315] dark:hover:text-white transition-all';
       }
 
       document.getElementById('mobNavShop').className = isShop
-        ? 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#1d4ed8] dark:text-[#3b82f6] bg-blue-50 dark:bg-blue-950/40'
-        : 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#64748b] dark:text-slate-400';
+        ? 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#059669] dark:text-[#00c853] bg-[#00ae42]/10'
+        : 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#52525b] dark:text-[#a1a1aa]';
       document.getElementById('mobNavBulk').className = !isShop
-        ? 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#d97706] dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40'
-        : 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#64748b] dark:text-slate-400';
+        ? 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#d97706] dark:text-[#f59e0b] bg-amber-500/10'
+        : 'flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-bold text-[#52525b] dark:text-[#a1a1aa]';
 
-      const hero = document.getElementById('heroBanner');
+      document.getElementById('sortControls').classList.toggle('hidden', !isShop);
+
       if (isShop) {
-        hero.className = 'relative rounded-2xl overflow-hidden hero-shop-gradient text-white p-5 sm:p-7 shadow-sm';
-        document.getElementById('heroBadge').textContent = 'Direct-to-Maker Store · Low-Data 3D Preview';
-        document.getElementById('heroTitle').textContent = 'Precision 3D-Printed Moulds, Desk Organisers & Cosplay Kits';
-        document.getElementById('heroDesc').innerHTML = 'Fast mobile browsing with click-to-load 3D previews and 5-filament customization. Look for the amber <strong class="text-amber-300 font-bold">Bargain</strong> tag on select items to name your own price.';
+        document.getElementById('heroBadge').textContent = 'Direct-to-Maker Store · 5 Engineering Filaments';
+        document.getElementById('heroTitle').textContent = 'Precision 3D Prints — Built Exactly to Your Spec';
+        document.getElementById('heroDesc').innerHTML = 'Pick <strong>PLA, PETG, ABS, ASA, or TPU</strong> with live 5-star strength &amp; heat meters. Look for the amber <span class="text-[#fbbf24] font-bold">Bargain</span> tag on select items to name your own price.';
         document.getElementById('heroPrimaryCta').textContent = 'Explore Bargains';
         document.getElementById('heroSecondaryCta').textContent = 'Bulk & Custom Orders';
       } else {
-        hero.className = 'relative rounded-2xl overflow-hidden hero-bulk-gradient text-white p-5 sm:p-7 shadow-sm';
         document.getElementById('heroBadge').textContent = 'Schools · Builders · Weddings · Wholesale';
-        document.getElementById('heroTitle').textContent = 'Bulk Packs & Custom Scaled Projects';
-        document.getElementById('heroDesc').innerHTML = 'Order School Inventor Kits, POP Paint Kits, and 3D Wedding Cards in sets of <strong class="text-amber-300">20 pieces (Min. 1 Set)</strong>, or <strong class="text-white">Raise a Quote</strong> for architectural &amp; infra models.';
+        document.getElementById('heroTitle').textContent = 'Bulk Packs (Min. 20 pcs) & Scaled Custom Projects';
+        document.getElementById('heroDesc').innerHTML = 'Order School STEM Kits, POP Paint Kits, and 3D Wedding Cards in sets of <strong>20 pieces</strong>, or <strong>Raise a Quote</strong> for scaled architectural models.';
         document.getElementById('heroPrimaryCta').textContent = 'Raise Custom Quote';
         document.getElementById('heroSecondaryCta').textContent = 'Back to Shop';
       }
@@ -1297,10 +1352,8 @@
       strip.innerHTML = SHOP_CATEGORIES.map(cat => {
         const active = cat === activeCategory;
         return `
-          <button type="button" onclick="selectCategory('${cat}')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 border transition-colors ${
-            active
-              ? 'bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-2xs'
-              : 'bg-white dark:bg-[#131c31] text-[#0f172a] dark:text-slate-200 border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#2563eb]'
+          <button onclick="selectCategory('${cat}')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 ${
+            active ? 'pill-active' : 'pill-emerald'
           }">
             ${getCategoryIcon(cat)}
             <span>${cat}</span>
@@ -1330,19 +1383,17 @@
       const bulkView = document.getElementById('bulkView');
       const empty = document.getElementById('emptyState');
 
-      // Active filter chips bar
       const bar = document.getElementById('activeFilterBar');
       const chips = [];
-      if (selectedMaterialFilter !== 'All') chips.push(`Material: ${selectedMaterialFilter}`);
+      if (filterMaterial !== 'All') chips.push(`Material: ${filterMaterial}`);
       if (filterBargainOnly) chips.push('Bargain Eligible');
-      if (sortOrder === 'price-asc') chips.push('Sort: Cheapest First');
-      if (sortOrder === 'price-desc') chips.push('Sort: Highest First');
+      if (sortOrder !== 'featured') chips.push(sortOrder === 'price-asc' ? 'Cheapest First' : 'Highest First');
 
       if (chips.length > 0 && currentSection === 'shop') {
         bar.classList.remove('hidden');
         bar.classList.add('flex');
-        bar.innerHTML = chips.map(c => `<span class="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[11px] font-bold text-[#1d4ed8] dark:text-blue-300">${c}</span>`).join('') +
-          `<button type="button" onclick="resetAllFilters()" class="text-[11px] font-bold text-[#d97706] hover:underline ml-1">Clear all</button>`;
+        bar.innerHTML = chips.map(c => `<span class="px-2.5 py-1 rounded-full bg-[#00ae42]/15 border border-[#00ae42]/30 text-[11px] font-bold text-[#059669] dark:text-[#4ade80]">${c}</span>`).join('') +
+          `<button onclick="resetAllFilters()" class="text-[11px] font-bold text-[#d97706] dark:text-[#f59e0b] hover:underline ml-1">Clear all</button>`;
       } else {
         bar.classList.add('hidden');
         bar.classList.remove('flex');
@@ -1351,19 +1402,19 @@
       if (currentSection === 'shop') {
         shopView.classList.remove('hidden');
         bulkView.classList.add('hidden');
-        document.getElementById('shopHeading').textContent = activeCategory === 'All' ? 'All Products' : activeCategory;
+        document.getElementById('shopHeading').textContent = activeCategory;
 
         let items = PRODUCTS.filter(p => {
           if (p.type !== 'shop') return false;
-          if (activeCategory !== 'All' && p.category !== activeCategory) return false;
-          if (q && !(p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))) return false;
-          if (selectedMaterialFilter !== 'All' && !p.materials.includes(selectedMaterialFilter)) return false;
+          if (activeCategory !== 'All Products' && p.category !== activeCategory) return false;
+          if (q && !(p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.defaultMaterial.toLowerCase().includes(q))) return false;
+          if (filterMaterial !== 'All' && !p.materials.includes(filterMaterial)) return false;
           if (filterBargainOnly && !p.bargainEnabled) return false;
           return true;
         });
 
-        if (sortOrder === 'price-asc') items.sort((a, b) => (unlockedBargains[a.id] || a.price) - (unlockedBargains[b.id] || b.price));
-        else if (sortOrder === 'price-desc') items.sort((a, b) => (unlockedBargains[b.id] || b.price) - (unlockedBargains[a.id] || a.price));
+        if (sortOrder === 'price-asc') items = [...items].sort((a, b) => a.price - b.price);
+        else if (sortOrder === 'price-desc') items = [...items].sort((a, b) => b.price - a.price);
 
         document.getElementById('shopCount').textContent = `${items.length} ${items.length === 1 ? 'item' : 'items'}`;
         if (!items.length) {
@@ -1374,90 +1425,89 @@
         empty.classList.add('hidden');
 
         document.getElementById('shopGrid').innerHTML = items.map(p => {
-          const matKey = selectedMaterialFilter !== 'All' ? selectedMaterialFilter : (p.defaultMaterial || 'PLA');
-          const mat = MATERIALS[matKey];
-          const bargained = unlockedBargains[p.id];
-
+          const mat = MATERIALS[p.defaultMaterial || 'PLA'];
+          const unlocked = unlockedBargains[p.id];
           return `
             <article
               onclick="openPdpModal('${p.id}')"
-              class="group cursor-pointer rounded-2xl bg-white dark:bg-[#131c31] border border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#2563eb] shadow-2xs hover:shadow-md transition-all flex flex-col overflow-hidden"
+              class="group cursor-pointer rounded-2xl bg-white dark:bg-[#1c1c1f] border border-[#e4e4e7] dark:border-[#2e2e34] hover:border-[#00ae42] shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden"
             >
-              <!-- Clean Airy Preview Box -->
-              <div class="relative aspect-[4/3] bg-[#f8fafc] dark:bg-[#1b2640]/70 flex items-center justify-center overflow-hidden border-b border-[#e2e8f0]/70 dark:border-[#1e293b]">
+              <!-- Visual Area -->
+              <div class="relative aspect-square sm:aspect-[4/3] bg-[#f4f4f5] dark:bg-[#232327] flex items-center justify-center overflow-hidden border-b border-[#e4e4e7] dark:border-[#2e2e34]">
                 <div class="w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                  ${renderProductVisual(p, 'blue')}
+                  ${renderProductVisual(p, 'emerald')}
                 </div>
 
                 ${p.bargainEnabled ? `
-                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#fef3c7] dark:bg-amber-500/20 border border-amber-300/80 dark:border-amber-500/40 text-[#b45309] dark:text-amber-300 text-[10px] font-bold">
-                    ${bargained ? 'Bargain Unlocked' : 'Bargain Open'}
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 text-[#b45309] dark:text-amber-300 text-[9px] sm:text-[10px] font-extrabold">
+                    ${unlocked ? 'Bargain Unlocked' : 'Bargain Open'}
                   </span>
                 ` : ''}
 
-                <button
-                  type="button"
-                  onclick="event.stopPropagation(); openPdpModal('${p.id}', true);"
-                  class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#131c31]/95 border border-[#e2e8f0] dark:border-[#1e293b] text-[10px] font-bold text-[#0f172a] dark:text-slate-200 hover:border-[#2563eb] shadow-2xs"
-                >
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-white/95 dark:bg-[#1c1c1f]/95 border border-[#e4e4e7] dark:border-[#2e2e34] text-[9px] sm:text-[10px] font-bold text-[#111315] dark:text-[#f4f4f5]">
                   View in 3D · ${p.fileSizeKB} KB
-                </button>
+                </span>
               </div>
 
               <!-- Card Body -->
-              <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2.5">
-                <div class="space-y-1">
-                  <span class="text-[10px] sm:text-[11px] font-bold text-[#1d4ed8] dark:text-[#3b82f6] block truncate">${p.category}</span>
-                  <h3 class="text-xs sm:text-sm font-extrabold text-[#0f172a] dark:text-white line-clamp-2 leading-snug">
+              <div class="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between gap-2">
+                <div class="space-y-1.5">
+                  <h3 class="text-xs sm:text-sm font-bold text-[#111315] dark:text-white line-clamp-2 leading-snug min-h-[2.2rem] sm:min-h-[2.5rem]">
                     ${p.name}
                   </h3>
-                  <p class="text-[10px] sm:text-[11px] text-[#64748b] dark:text-slate-400 truncate">
-                    ${p.dims} · PLA / PETG / ABS / ASA / TPU
-                  </p>
 
-                  <!-- Mini Color Dots + Top-2 Performance Hints (Strength & Heat) -->
-                  <div class="flex items-center justify-between gap-1.5 pt-1 flex-wrap">
+                  <!-- Color Dots + 5-Filament Badge -->
+                  <div class="flex items-center justify-between gap-1 flex-wrap">
                     <div class="flex items-center gap-1">
-                      ${COLOR_SWATCHES.slice(0, 4).map(c => `<span class="w-2.5 h-2.5 rounded-full border border-slate-300 dark:border-slate-600" style="background-color:${c.hex}"></span>`).join('')}
-                      <span class="text-[9px] font-bold text-slate-400">+1</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#18181b] border border-zinc-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#00ae42] border border-zinc-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#f4f4f5] border border-zinc-400"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#dc2626] border border-zinc-400"></span>
+                      <span class="text-[9px] font-bold text-[#71717a]">+2</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                      <span class="inline-flex items-center gap-0.5" title="Strength (${matKey})">
-                        ${getMetricIcon('strength')}
-                        ${renderMiniDots(mat.scores.strength, 'text-[#1d4ed8] dark:text-[#3b82f6]')}
-                      </span>
-                      <span class="inline-flex items-center gap-0.5" title="Heat Resistance (${matKey})">
-                        ${getMetricIcon('heat')}
-                        ${renderMiniDots(mat.scores.heat, 'text-[#d97706]')}
-                      </span>
-                    </div>
+                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#f4f4f5] dark:bg-[#232327] text-[#52525b] dark:text-[#a1a1aa]">
+                      PLA·PETG·ABS·ASA·TPU
+                    </span>
+                  </div>
+
+                  <!-- Top 2 Performance Icons (Strength + Heat) -->
+                  <div class="flex items-center gap-2.5 pt-0.5">
+                    <span class="inline-flex items-center gap-1" title="Strength">
+                      ${getMetricIcon('strength')}
+                      ${renderMiniStars(mat.scores.strength, 'text-[#00ae42]')}
+                    </span>
+                    <span class="inline-flex items-center gap-1" title="Heat Resistance">
+                      ${getMetricIcon('heat')}
+                      ${renderMiniStars(mat.scores.heat, 'text-[#f59e0b]')}
+                    </span>
                   </div>
                 </div>
 
-                <!-- Price + Action Row -->
-                <div class="pt-2 border-t border-[#e2e8f0]/60 dark:border-[#1e293b] space-y-2">
+                <!-- Price + Actions -->
+                <div class="pt-1.5 border-t border-[#e4e4e7] dark:border-[#2e2e34] space-y-2">
                   <div class="flex items-baseline gap-1.5">
-                    ${bargained ? `
-                      <span class="text-sm sm:text-base font-extrabold text-[#1d4ed8] dark:text-[#3b82f6]">₹${bargained.toLocaleString('en-IN')}</span>
-                      <span class="text-[11px] text-slate-400 line-through">₹${p.price.toLocaleString('en-IN')}</span>
+                    ${unlocked ? `
+                      <span class="text-xs sm:text-base font-extrabold text-[#059669] dark:text-[#00c853]">₹${unlocked.toLocaleString('en-IN')}</span>
+                      <span class="text-[10px] text-[#71717a] line-through">₹${p.price.toLocaleString('en-IN')}</span>
                     ` : `
-                      <span class="text-sm sm:text-base font-extrabold text-[#0f172a] dark:text-white">₹${p.price.toLocaleString('en-IN')}</span>
+                      <span class="text-xs sm:text-base font-extrabold text-[#111315] dark:text-white">
+                        <span class="text-[10px] font-semibold text-[#71717a]">From </span>₹${p.price.toLocaleString('en-IN')}
+                      </span>
                     `}
                   </div>
-
                   <div class="flex items-center gap-1.5">
                     <button
                       type="button"
                       onclick="event.stopPropagation(); openPdpModal('${p.id}');"
-                      class="flex-1 py-2 px-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-[11px] sm:text-xs font-bold transition-colors text-center"
+                      class="btn-emerald flex-1 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold"
                     >
-                      Build Yours
+                      Build Yours →
                     </button>
                     ${p.bargainEnabled ? `
                       <button
                         type="button"
                         onclick="event.stopPropagation(); openBargainModal('${p.id}');"
-                        class="py-2 px-2.5 sm:px-3 rounded-xl bg-[#fef3c7] dark:bg-amber-500/15 hover:bg-amber-200/80 dark:hover:bg-amber-500/25 border border-amber-300/80 dark:border-amber-500/40 text-[#b45309] dark:text-amber-300 text-[11px] sm:text-xs font-bold transition-colors shrink-0"
+                        class="px-2.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/15 hover:bg-[#d97706] border border-amber-300 dark:border-amber-500/40 text-[#b45309] dark:text-amber-300 hover:text-white text-[11px] font-bold transition-colors shrink-0"
                       >
                         Bargain
                       </button>
@@ -1492,33 +1542,33 @@
           const totalPcs = sets * p.piecesPerSet;
           const totalAmount = sets * p.pricePerSet;
           return `
-            <article class="rounded-2xl bg-white dark:bg-[#131c31] border border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#d97706] shadow-2xs transition-all flex flex-col overflow-hidden">
-              <div onclick="openPdpModal('${p.id}')" class="relative aspect-[4/3] bg-[#f8fafc] dark:bg-[#1b2640]/70 flex items-center justify-center cursor-pointer border-b border-[#e2e8f0]/70 dark:border-[#1e293b]">
+            <article class="rounded-2xl bg-white dark:bg-[#1c1c1f] border border-[#e4e4e7] dark:border-[#2e2e34] hover:border-[#00ae42] shadow-xs transition-all flex flex-col overflow-hidden">
+              <div onclick="openPdpModal('${p.id}')" class="relative aspect-[16/9] bg-[#f4f4f5] dark:bg-[#232327] flex items-center justify-center cursor-pointer border-b border-[#e4e4e7] dark:border-[#2e2e34]">
                 ${renderProductVisual(p, 'amber')}
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#fef3c7] dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 text-[#b45309] dark:text-amber-300 text-[10px] font-bold">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 text-[#b45309] dark:text-amber-300 text-[10px] font-bold">
                   Min. Order: 1 Set (20 pcs)
                 </span>
               </div>
               <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                 <div class="space-y-1">
-                  <p class="text-[11px] font-bold text-[#d97706] dark:text-amber-400">${p.audience}</p>
-                  <h3 class="text-sm font-extrabold text-[#0f172a] dark:text-white">${p.name}</h3>
-                  <p class="text-xs text-[#64748b] dark:text-slate-400 line-clamp-2">${p.desc}</p>
+                  <p class="text-[11px] font-bold text-[#d97706] dark:text-[#f59e0b]">${p.audience}</p>
+                  <h3 class="text-sm font-extrabold text-[#111315] dark:text-white">${p.name}</h3>
+                  <p class="text-xs text-[#52525b] dark:text-[#a1a1aa] line-clamp-2">${p.desc}</p>
                 </div>
-                <div class="space-y-2.5 pt-2 border-t border-[#e2e8f0]/70 dark:border-[#1e293b]">
+                <div class="space-y-2.5 pt-2 border-t border-[#e4e4e7] dark:border-[#2e2e34]">
                   <div class="flex items-baseline justify-between">
-                    <span class="text-base font-extrabold text-[#0f172a] dark:text-white">₹${totalAmount.toLocaleString('en-IN')}</span>
-                    <span class="text-[11px] text-[#64748b]">₹${p.pricePerSet.toLocaleString('en-IN')} / set</span>
+                    <span class="text-base font-extrabold text-[#111315] dark:text-white">₹${totalAmount.toLocaleString('en-IN')}</span>
+                    <span class="text-[11px] text-[#71717a]">₹${p.pricePerSet.toLocaleString('en-IN')} / set</span>
                   </div>
-                  <div class="flex items-center justify-between p-1.5 rounded-xl bg-[#f8fafc] dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b]">
-                    <button type="button" onclick="changeSetQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b] text-xs font-extrabold">−</button>
-                    <span class="text-xs font-bold text-[#0f172a] dark:text-white">${sets} ${sets === 1 ? 'Set' : 'Sets'} (${totalPcs} pcs)</span>
-                    <button type="button" onclick="changeSetQty('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-white dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b] text-xs font-extrabold">+</button>
+                  <div class="flex items-center justify-between p-1.5 rounded-xl bg-[#f4f4f5] dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34]">
+                    <button onclick="changeSetQty('${p.id}', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs font-extrabold">−</button>
+                    <span class="text-xs font-bold text-[#111315] dark:text-white">${sets} ${sets === 1 ? 'Set' : 'Sets'} (${totalPcs} pcs)</span>
+                    <button onclick="changeSetQty('${p.id}', 1)" class="w-7 h-7 rounded-lg bg-white dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs font-extrabold">+</button>
                   </div>
-                  <button type="button" onclick="addBulkSetToCart('${p.id}')" class="w-full py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-xs font-bold transition-colors">
+                  <button onclick="addBulkSetToCart('${p.id}')" class="btn-emerald w-full py-2.5 rounded-xl text-xs font-bold">
                     Add ${sets} ${sets === 1 ? 'Set' : 'Sets'} to Cart
                   </button>
-                  <button type="button" onclick="openQuoteModal('${p.name} (5+ Sets / 100+ pcs)')" class="w-full text-center text-[11px] font-bold text-[#d97706] hover:underline">
+                  <button onclick="openQuoteModal('${p.name} (5+ Sets / 100+ pcs)')" class="w-full text-center text-[11px] font-bold text-[#d97706] dark:text-[#f59e0b] hover:underline">
                     Ordering 5+ Sets? Raise Quote →
                   </button>
                 </div>
@@ -1528,20 +1578,20 @@
         }).join('');
 
         document.getElementById('customProjectsGrid').innerHTML = customProjects.map(p => `
-          <article class="rounded-2xl bg-white dark:bg-[#131c31] border border-[#e2e8f0] dark:border-[#1e293b] hover:border-[#2563eb] shadow-2xs transition-all flex flex-col sm:flex-row overflow-hidden">
-            <div onclick="openPdpModal('${p.id}')" class="relative sm:w-48 aspect-[16/9] sm:aspect-auto bg-[#f8fafc] dark:bg-[#1b2640]/70 flex items-center justify-center cursor-pointer shrink-0 border-b sm:border-b-0 sm:border-r border-[#e2e8f0]/70 dark:border-[#1e293b]">
-              ${renderProductVisual(p, 'blue')}
+          <article class="rounded-2xl bg-white dark:bg-[#1c1c1f] border border-[#e4e4e7] dark:border-[#2e2e34] hover:border-[#00ae42] shadow-xs transition-all flex flex-col sm:flex-row overflow-hidden">
+            <div onclick="openPdpModal('${p.id}')" class="relative sm:w-44 aspect-[16/9] sm:aspect-auto bg-[#f4f4f5] dark:bg-[#232327] flex items-center justify-center cursor-pointer shrink-0 border-b sm:border-b-0 sm:border-r border-[#e4e4e7] dark:border-[#2e2e34]">
+              ${renderProductVisual(p, 'emerald')}
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="text-[11px] font-bold text-[#1d4ed8] dark:text-[#3b82f6]">${p.audience}</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-[#1b2640] text-[10px] font-bold text-[#0f172a] dark:text-slate-200">Custom Project · Priced on Spec</span>
+                  <span class="text-[11px] font-bold text-[#059669] dark:text-[#00c853]">${p.audience}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[#f4f4f5] dark:bg-[#232327] text-[10px] font-bold text-[#52525b] dark:text-[#a1a1aa]">Custom Project · Priced on Spec</span>
                 </div>
-                <h3 class="text-base font-extrabold text-[#0f172a] dark:text-white">${p.name}</h3>
-                <p class="text-xs text-[#64748b] dark:text-slate-400">${p.desc}</p>
+                <h3 class="text-base font-extrabold text-[#111315] dark:text-white">${p.name}</h3>
+                <p class="text-xs text-[#52525b] dark:text-[#a1a1aa]">${p.desc}</p>
               </div>
-              <button type="button" onclick="openQuoteModal('${p.name}')" class="w-full py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-xs sm:text-sm font-bold transition-colors">
+              <button onclick="openQuoteModal('${p.name}')" class="btn-emerald w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold">
                 Raise Quote
               </button>
             </div>
@@ -1555,7 +1605,7 @@
       renderCatalog();
     }
 
-    // ==================== INTERACTIVE "BUILD YOUR PRINT" CUSTOMIZER MODAL ====================
+    // ==================== "BUILD IT YOURSELF" PDP MODAL ====================
     let canvas3D, ctx3D, raf3D = null;
     let angleX = 0.45, angleY = 0.65, zoomScale = 1.0, wireframeMode = false;
     let dragging3D = false, lastX = 0, lastY = 0;
@@ -1571,8 +1621,8 @@
     }
 
     function getCustomBuildSummary() {
-      const pColor = COLOR_SWATCHES.find(c => c.id === buildState.primaryColor)?.name || 'Midnight Blue';
-      const aColor = COLOR_SWATCHES.find(c => c.id === buildState.accentColor)?.name || 'Ivory White';
+      const pColor = COLOR_SWATCHES.find(c => c.id === buildState.primaryColor)?.name || 'Carbon Black';
+      const aColor = COLOR_SWATCHES.find(c => c.id === buildState.accentColor)?.name || 'Emerald Green';
       const colorText = buildState.colorMode === 'multi' ? `Multi-Color AMS (${pColor} + ${aColor})` : pColor;
       return `${buildState.material} · ${colorText} · ${FINISHES[buildState.finish].name} · ${WALL_STRENGTHS[buildState.wall].name}`;
     }
@@ -1583,17 +1633,17 @@
       activePdpProduct = p;
 
       buildState = {
-        material: (selectedMaterialFilter !== 'All' && p.materials?.includes(selectedMaterialFilter)) ? selectedMaterialFilter : (p.defaultMaterial || 'PLA'),
+        material: p.defaultMaterial || 'PLA',
         colorMode: 'single',
-        primaryColor: 'midnight',
-        accentColor: 'ivory',
+        primaryColor: 'carbon',
+        accentColor: 'emerald',
         finish: 'raw',
         wall: 'standard'
       };
 
       document.getElementById('pdpCategory').textContent = p.category;
       document.getElementById('pdpTitle').textContent = p.name;
-      document.getElementById('pdpVisualContainer').innerHTML = renderProductVisual(p, p.type === 'bulk_set' ? 'amber' : 'blue');
+      document.getElementById('pdpVisualContainer').innerHTML = renderProductVisual(p, p.type === 'bulk_set' ? 'amber' : 'emerald');
       document.getElementById('pdpFileSizeBadge').textContent = `· ${p.fileSizeKB} KB`;
       document.getElementById('pdpLoad3DText').textContent = `View in 3D · ${p.fileSizeKB} KB`;
 
@@ -1607,31 +1657,29 @@
 
     function renderPdpPerformanceMeters() {
       const mat = MATERIALS[buildState.material];
-      document.getElementById('perfMaterialBadge').textContent = `${mat.name} · ${mat.tag}`;
-      document.getElementById('perfMaterialTip').textContent = mat.tip;
-
+      document.getElementById('perfMaterialBadge').textContent = `${mat.name} (${mat.tag})`;
       const rows = [
         { key: 'strength', label: 'Strength / Rigidity', val: mat.scores.strength },
-        { key: 'heat', label: 'Heat Resistance', val: mat.scores.heat },
-        { key: 'uv', label: 'Outdoor & UV Life', val: mat.scores.uv },
-        { key: 'water', label: 'Water / Moisture Safe', val: mat.scores.water },
-        { key: 'detail', label: 'Detail Sharpness', val: mat.scores.detail }
+        { key: 'heat',     label: 'Heat Resistance',     val: mat.scores.heat },
+        { key: 'uv',       label: 'Outdoor & UV Life',   val: mat.scores.uv },
+        { key: 'water',    label: 'Water & Moisture Safe', val: mat.scores.water },
+        { key: 'detail',   label: 'Detail Sharpness',    val: mat.scores.detail }
       ];
 
       document.getElementById('pdpPerformanceMeters').innerHTML = rows.map(r => {
         let pips = '';
         for (let i = 1; i <= 5; i++) {
           const filled = i <= r.val;
-          pips += `<span class="meter-pip h-2 flex-1 rounded-full ${filled ? (r.key === 'heat' || r.key === 'uv' ? 'bg-[#d97706]' : 'bg-[#1d4ed8] dark:bg-[#3b82f6]') : 'bg-slate-200 dark:bg-slate-800'}"></span>`;
+          pips += `<span class="meter-pip h-2 flex-1 rounded-full ${filled ? (r.key === 'heat' || r.key === 'uv' ? 'bg-[#f59e0b]' : 'bg-[#00ae42]') : 'bg-zinc-300 dark:bg-zinc-700'}"></span>`;
         }
         return `
           <div class="flex items-center gap-2.5">
             <div class="flex items-center gap-1.5 w-36 shrink-0">
               ${getMetricIcon(r.key)}
-              <span class="text-[11px] font-semibold text-[#0f172a] dark:text-slate-200 truncate">${r.label}</span>
+              <span class="text-[11px] font-semibold text-[#111315] dark:text-zinc-200 truncate">${r.label}</span>
             </div>
             <div class="flex-1 flex items-center gap-1">${pips}</div>
-            <span class="text-[10px] font-extrabold text-[#64748b] dark:text-slate-400 w-6 text-right">${r.val}/5</span>
+            <span class="text-[10px] font-extrabold text-[#52525b] dark:text-[#a1a1aa] w-6 text-right">${r.val}/5</span>
           </div>
         `;
       }).join('');
@@ -1650,23 +1698,23 @@
         perfCard.classList.add('hidden');
         liveTag.classList.add('hidden');
         right.innerHTML = `
-          <p class="text-xs sm:text-sm text-[#64748b] dark:text-slate-300 leading-relaxed">${p.desc}</p>
+          <p class="text-xs sm:text-sm text-[#52525b] dark:text-[#a1a1aa] leading-relaxed">${p.desc}</p>
           <div class="grid grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-xl bg-[#f8fafc] dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b]">
-              <span class="text-[10px] uppercase text-slate-400 block">Specs</span>
-              <span class="text-xs font-bold text-[#0f172a] dark:text-white">${p.dims}</span>
+            <div class="p-3 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34]">
+              <span class="text-[10px] uppercase text-[#71717a] block">Specs</span>
+              <span class="text-xs font-bold text-[#111315] dark:text-white">${p.dims}</span>
             </div>
-            <div class="p-3 rounded-xl bg-[#f8fafc] dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b]">
-              <span class="text-[10px] uppercase text-slate-400 block">Dispatch</span>
-              <span class="text-xs font-bold text-[#0f172a] dark:text-white">Ships in ${p.dispatchDays} days</span>
+            <div class="p-3 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34]">
+              <span class="text-[10px] uppercase text-[#71717a] block">Dispatch</span>
+              <span class="text-xs font-bold text-[#111315] dark:text-white">Ships in ${p.dispatchDays} days</span>
             </div>
           </div>
         `;
         if (p.type === 'custom_quote') {
-          actions.innerHTML = `<button type="button" onclick="closePdpModal(); openQuoteModal('${p.name}');" class="w-full py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-sm font-bold">Raise Quote</button>`;
+          actions.innerHTML = `<button onclick="closePdpModal(); openQuoteModal('${p.name}');" class="btn-emerald w-full py-3 rounded-xl text-sm font-bold">Raise Quote</button>`;
         } else {
           const sets = setQuantities[p.id] || 1;
-          actions.innerHTML = `<button type="button" onclick="addBulkSetToCart('${p.id}'); closePdpModal(); toggleCartDrawer(true);" class="w-full py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-sm font-bold">Add ${sets} ${sets === 1 ? 'Set' : 'Sets'} (${sets * p.piecesPerSet} pcs) — ₹${(sets * p.pricePerSet).toLocaleString('en-IN')}</button>`;
+          actions.innerHTML = `<button onclick="addBulkSetToCart('${p.id}'); closePdpModal(); toggleCartDrawer(true);" class="btn-emerald w-full py-3 rounded-xl text-sm font-bold">Add ${sets} ${sets === 1 ? 'Set' : 'Sets'} (${sets * p.piecesPerSet} pcs) — ₹${(sets * p.pricePerSet).toLocaleString('en-IN')}</button>`;
         }
         return;
       }
@@ -1683,127 +1731,126 @@
       const total = getCustomBuildPrice(p);
       const dispatch = p.dispatchDays + FINISHES[buildState.finish].extraDays;
       const bargained = unlockedBargains[p.id];
-      const finalPayable = bargained ? Math.min(bargained + (total - p.price), total) : total;
 
       right.innerHTML = `
-        <!-- Live Build Summary -->
-        <div class="p-3.5 rounded-2xl bg-blue-50/80 dark:bg-[#1b2640] border border-blue-200 dark:border-[#1e293b] space-y-1.5">
+        <!-- Live Build Summary Banner -->
+        <div class="p-3.5 rounded-2xl bg-[#00ae42]/10 border border-[#00ae42]/30 space-y-1.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#1d4ed8] dark:text-[#3b82f6]">Build Your Print</span>
-            <span class="text-[11px] font-bold text-[#64748b] dark:text-slate-300">Ships in ${dispatch} days</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#059669] dark:text-[#4ade80]">Your Custom Build</span>
+            <span class="text-[11px] font-bold text-[#52525b] dark:text-zinc-300">Ships in ${dispatch} days</span>
           </div>
-          <p class="text-xs font-bold text-[#0f172a] dark:text-white">${getCustomBuildSummary()}</p>
+          <p class="text-xs font-bold text-[#111315] dark:text-white">${getCustomBuildSummary()}</p>
           <div class="flex items-baseline gap-2 pt-0.5">
             ${bargained ? `
-              <span class="text-xl font-extrabold text-[#1d4ed8] dark:text-[#3b82f6]">₹${finalPayable.toLocaleString('en-IN')}</span>
-              <span class="text-xs text-slate-400 line-through">₹${total.toLocaleString('en-IN')}</span>
-              <span class="px-2 py-0.5 rounded-full bg-[#fef3c7] dark:bg-amber-500/20 text-[#b45309] dark:text-amber-300 text-[10px] font-bold">Bargain Applied</span>
+              <span class="text-xl font-extrabold text-[#059669] dark:text-[#00c853]">₹${bargained.toLocaleString('en-IN')}</span>
+              <span class="text-xs text-[#71717a] line-through">₹${total.toLocaleString('en-IN')}</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-[#b45309] dark:text-amber-300 text-[10px] font-bold">Bargain Unlocked</span>
             ` : `
-              <span class="text-xl font-extrabold text-[#0f172a] dark:text-white">₹${total.toLocaleString('en-IN')}</span>
-              <span class="text-[11px] text-[#64748b] dark:text-slate-400">incl. custom specs</span>
+              <span class="text-xl font-extrabold text-[#111315] dark:text-white">₹${total.toLocaleString('en-IN')}</span>
+              <span class="text-[11px] text-[#52525b] dark:text-[#a1a1aa]">incl. all custom specs</span>
             `}
           </div>
         </div>
 
-        <!-- 1. Filament Material Selector (5 Filaments) -->
+        <!-- Step 1: 5 Filaments -->
         <div class="space-y-1.5">
-          <p class="text-xs font-extrabold text-[#0f172a] dark:text-white">1. Filament Material</p>
-          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
-            ${ALL_MATERIALS.map(m => {
+          <p class="text-xs font-extrabold text-[#111315] dark:text-white">1. Choose Filament Material (5 Options)</p>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            ${MATERIAL_KEYS.map(m => {
               const info = MATERIALS[m];
               const active = buildState.material === m;
               return `
                 <button type="button" onclick="setBuildOption('material', '${m}')" class="p-2 rounded-xl border text-left transition-all ${
                   active
-                    ? 'border-[#1d4ed8] bg-blue-50 dark:bg-blue-950/50 ring-1 ring-[#1d4ed8]'
-                    : 'border-[#e2e8f0] dark:border-[#1e293b] bg-white dark:bg-[#0b1120] hover:border-slate-400'
+                    ? 'border-[#00ae42] bg-[#00ae42]/10 ring-1 ring-[#00ae42]'
+                    : 'border-[#e4e4e7] dark:border-[#2e2e34] bg-white dark:bg-[#121214] hover:border-[#00ae42]'
                 }">
                   <div class="flex items-center justify-between gap-1">
-                    <span class="text-xs font-extrabold text-[#0f172a] dark:text-white">${m}</span>
+                    <span class="text-xs font-extrabold text-[#111315] dark:text-white">${m}</span>
+                    <span class="text-[9px] font-bold ${info.delta === 0 ? 'text-[#71717a]' : 'text-[#059669] dark:text-[#4ade80]'}">${info.delta === 0 ? 'Base' : '+₹' + info.delta}</span>
                   </div>
-                  <span class="text-[10px] font-bold block ${info.delta === 0 ? 'text-slate-400' : 'text-[#1d4ed8] dark:text-[#3b82f6]'}">${info.delta === 0 ? 'Base' : '+₹' + info.delta}</span>
-                  <span class="text-[9px] text-[#64748b] dark:text-slate-400 block truncate">${info.tag}</span>
+                  <p class="text-[9px] text-[#52525b] dark:text-[#a1a1aa] mt-0.5 leading-tight">${info.tag}</p>
                 </button>
               `;
             }).join('')}
           </div>
         </div>
 
-        <!-- 2. Color Style -->
+        <!-- Step 2: Color Style & Swatches -->
         <div class="space-y-2">
           <div class="flex items-center justify-between flex-wrap gap-2">
-            <p class="text-xs font-extrabold text-[#0f172a] dark:text-white">2. Color Style</p>
+            <p class="text-xs font-extrabold text-[#111315] dark:text-white">2. Color Style</p>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="setBuildOption('colorMode', 'single')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
-                buildState.colorMode === 'single' ? 'bg-[#1d4ed8] text-white border-[#1d4ed8]' : 'bg-slate-100 dark:bg-[#1b2640] text-[#64748b] dark:text-slate-300 border-transparent'
+              <button type="button" onclick="setBuildOption('colorMode', 'single')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                buildState.colorMode === 'single' ? 'bg-[#00ae42] text-white border-[#00c853]' : 'pill-emerald'
               }">Single Color (Base)</button>
-              <button type="button" onclick="setBuildOption('colorMode', 'multi')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
-                buildState.colorMode === 'multi' ? 'bg-[#1d4ed8] text-white border-[#1d4ed8]' : 'bg-slate-100 dark:bg-[#1b2640] text-[#64748b] dark:text-slate-300 border-transparent'
+              <button type="button" onclick="setBuildOption('colorMode', 'multi')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                buildState.colorMode === 'multi' ? 'bg-[#00ae42] text-white border-[#00c853]' : 'pill-emerald'
               }">Multi-Color AMS (+₹180)</button>
             </div>
           </div>
 
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[10px] font-bold text-[#64748b] uppercase w-14">${buildState.colorMode === 'multi' ? 'Primary:' : 'Color:'}</span>
+            <span class="text-[10px] font-bold text-[#71717a] uppercase w-14">${buildState.colorMode === 'multi' ? 'Primary:' : 'Color:'}</span>
             ${COLOR_SWATCHES.map(c => `
               <button type="button" title="${c.name}" onclick="setBuildOption('primaryColor', '${c.id}')" class="w-7 h-7 rounded-full border-2 transition-transform ${
-                buildState.primaryColor === c.id ? 'border-[#1d4ed8] scale-110 ring-2 ring-blue-400/40' : 'border-slate-300 dark:border-slate-600'
+                buildState.primaryColor === c.id ? 'border-[#00ae42] scale-110 ring-2 ring-[#00ae42]/40' : 'border-zinc-300 dark:border-zinc-600'
               }" style="background-color:${c.hex}"></button>
             `).join('')}
           </div>
 
           ${buildState.colorMode === 'multi' ? `
             <div class="flex items-center gap-2 flex-wrap pt-1">
-              <span class="text-[10px] font-bold text-[#64748b] uppercase w-14">Accent:</span>
+              <span class="text-[10px] font-bold text-[#71717a] uppercase w-14">Accent:</span>
               ${COLOR_SWATCHES.map(c => `
                 <button type="button" title="${c.name}" onclick="setBuildOption('accentColor', '${c.id}')" class="w-7 h-7 rounded-full border-2 transition-transform ${
-                  buildState.accentColor === c.id ? 'border-[#d97706] scale-110 ring-2 ring-amber-400/40' : 'border-slate-300 dark:border-slate-600'
+                  buildState.accentColor === c.id ? 'border-[#f59e0b] scale-110 ring-2 ring-amber-400/40' : 'border-zinc-300 dark:border-zinc-600'
                 }" style="background-color:${c.hex}"></button>
               `).join('')}
             </div>
           ` : ''}
         </div>
 
-        <!-- 3. Surface Finish -->
+        <!-- Step 3: Surface Finish -->
         <div class="space-y-1.5">
-          <p class="text-xs font-extrabold text-[#0f172a] dark:text-white">3. Surface Finish</p>
+          <p class="text-xs font-extrabold text-[#111315] dark:text-white">3. Surface Finish</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             ${Object.entries(FINISHES).map(([key, info]) => {
               const active = buildState.finish === key;
               return `
                 <button type="button" onclick="setBuildOption('finish', '${key}')" class="p-2.5 rounded-xl border text-left transition-all ${
                   active
-                    ? 'border-[#1d4ed8] bg-blue-50 dark:bg-blue-950/50 ring-1 ring-[#1d4ed8]'
-                    : 'border-[#e2e8f0] dark:border-[#1e293b] bg-white dark:bg-[#0b1120] hover:border-slate-400'
+                    ? 'border-[#00ae42] bg-[#00ae42]/10 ring-1 ring-[#00ae42]'
+                    : 'border-[#e4e4e7] dark:border-[#2e2e34] bg-white dark:bg-[#121214] hover:border-[#00ae42]'
                 }">
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-[#0f172a] dark:text-white">${info.name}</span>
-                    <span class="text-[10px] font-bold ${info.delta === 0 ? 'text-slate-400' : 'text-[#1d4ed8] dark:text-[#3b82f6]'}">${info.delta === 0 ? 'Base' : '+₹' + info.delta}</span>
+                    <span class="text-xs font-extrabold text-[#111315] dark:text-white">${info.name}</span>
+                    <span class="text-[10px] font-bold ${info.delta === 0 ? 'text-[#71717a]' : 'text-[#059669] dark:text-[#4ade80]'}">${info.delta === 0 ? 'Base' : '+₹' + info.delta}</span>
                   </div>
-                  <p class="text-[10px] text-[#64748b] dark:text-slate-400 mt-0.5 leading-tight">${info.desc}</p>
+                  <p class="text-[10px] text-[#52525b] dark:text-[#a1a1aa] mt-0.5 leading-tight">${info.desc}</p>
                 </button>
               `;
             }).join('')}
           </div>
         </div>
 
-        <!-- 4. Wall Strength -->
+        <!-- Step 4: Wall Strength -->
         <div class="space-y-1.5">
-          <p class="text-xs font-extrabold text-[#0f172a] dark:text-white">4. Wall Strength</p>
+          <p class="text-xs font-extrabold text-[#111315] dark:text-white">4. Wall Strength</p>
           <div class="grid grid-cols-2 gap-2">
             ${Object.entries(WALL_STRENGTHS).map(([key, info]) => {
               const active = buildState.wall === key;
               return `
                 <button type="button" onclick="setBuildOption('wall', '${key}')" class="p-2.5 rounded-xl border text-left transition-all ${
                   active
-                    ? 'border-[#1d4ed8] bg-blue-50 dark:bg-blue-950/50 ring-1 ring-[#1d4ed8]'
-                    : 'border-[#e2e8f0] dark:border-[#1e293b] bg-white dark:bg-[#0b1120] hover:border-slate-400'
+                    ? 'border-[#00ae42] bg-[#00ae42]/10 ring-1 ring-[#00ae42]'
+                    : 'border-[#e4e4e7] dark:border-[#2e2e34] bg-white dark:bg-[#121214] hover:border-[#00ae42]'
                 }">
                   <div class="flex items-center justify-between">
-                    <span class="text-xs font-extrabold text-[#0f172a] dark:text-white">${info.name}</span>
-                    <span class="text-[10px] font-bold ${info.delta === 0 ? 'text-slate-400' : 'text-[#1d4ed8] dark:text-[#3b82f6]'}">${info.delta === 0 ? 'Base' : '+₹' + info.delta}</span>
+                    <span class="text-xs font-extrabold text-[#111315] dark:text-white">${info.name}</span>
+                    <span class="text-[10px] font-bold ${info.delta === 0 ? 'text-[#71717a]' : 'text-[#059669] dark:text-[#4ade80]'}">${info.delta === 0 ? 'Base' : '+₹' + info.delta}</span>
                   </div>
-                  <p class="text-[10px] text-[#64748b] dark:text-slate-400 mt-0.5">${info.desc}</p>
+                  <p class="text-[10px] text-[#52525b] dark:text-[#a1a1aa] mt-0.5">${info.desc}</p>
                 </button>
               `;
             }).join('')}
@@ -1811,13 +1858,14 @@
         </div>
       `;
 
+      const finalPayable = bargained || total;
       actions.innerHTML = `
-        <button type="button" onclick="addCustomBuildToCart()" class="w-full py-3 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-xs sm:text-sm font-extrabold shadow-xs transition-colors">
-          Add Custom Print to Cart — ₹${finalPayable.toLocaleString('en-IN')}
+        <button type="button" onclick="addCustomBuildToCart()" class="btn-emerald w-full py-3 rounded-xl text-xs sm:text-sm font-extrabold">
+          Add My Custom Build to Cart — ₹${finalPayable.toLocaleString('en-IN')}
         </button>
         ${p.bargainEnabled && !bargained ? `
-          <button type="button" onclick="openBargainModal('${p.id}')" class="w-full py-2.5 rounded-xl bg-[#fef3c7] dark:bg-amber-500/15 hover:bg-amber-200/80 dark:hover:bg-amber-500/25 border border-amber-300/80 text-[#b45309] dark:text-amber-300 text-xs font-bold transition-colors">
-            Bargain — Name Your Price
+          <button type="button" onclick="openBargainModal('${p.id}')" class="w-full py-2.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 hover:bg-[#d97706] border border-amber-400/60 text-[#b45309] dark:text-amber-300 hover:text-white text-xs font-bold transition-colors">
+            Try a Bargain — Name Your Price
           </button>
         ` : ''}
       `;
@@ -1857,14 +1905,14 @@
       if (tab === 'photo') {
         photoPane.classList.remove('hidden');
         pane3D.classList.add('hidden');
-        btnPhoto.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#1b2640] text-[#0f172a] dark:text-white shadow-xs';
-        btn3D.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-[#64748b] dark:text-slate-400 flex items-center justify-center gap-1';
+        btnPhoto.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-[#232327] text-[#111315] dark:text-white shadow-xs';
+        btn3D.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-[#52525b] dark:text-[#a1a1aa] flex items-center justify-center gap-1';
         if (raf3D) cancelAnimationFrame(raf3D);
       } else {
         photoPane.classList.add('hidden');
         pane3D.classList.remove('hidden');
-        btn3D.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-[#1d4ed8] text-white shadow-xs flex items-center justify-center gap-1';
-        btnPhoto.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-[#64748b] dark:text-slate-400';
+        btn3D.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-[#00ae42] text-white shadow-xs flex items-center justify-center gap-1';
+        btnPhoto.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold text-[#52525b] dark:text-[#a1a1aa]';
         startLazy3DViewer(activePdpProduct);
       }
     }
@@ -2011,10 +2059,10 @@
           const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
           const len = Math.hypot(nx, ny, nz) || 1;
           const light = Math.max(0.25, Math.min(1, (-nz / len) * 0.75 + 0.35));
-          ctx3D.fillStyle = `rgba(${Math.round(29 + light * 40)}, ${Math.round(78 + light * 75)}, ${Math.round(216 + light * 35)}, 0.85)`;
+          ctx3D.fillStyle = `rgba(${Math.round(0 + light * 20)}, ${Math.round(115 + light * 70)}, ${Math.round(45 + light * 35)}, 0.88)`;
           ctx3D.fill();
         }
-        ctx3D.strokeStyle = wireframeMode ? '#60a5fa' : 'rgba(191, 219, 254, 0.8)';
+        ctx3D.strokeStyle = wireframeMode ? '#4ade80' : 'rgba(134, 239, 172, 0.85)';
         ctx3D.lineWidth = wireframeMode ? 1.5 : 1.1;
         ctx3D.stroke();
       });
@@ -2053,17 +2101,19 @@
       if (!p || !p.bargainEnabled) return;
       activeBargainProduct = p;
 
+      const currentBuildTotal = activePdpProduct && activePdpProduct.id === p.id ? getCustomBuildPrice(p) : p.price;
       const remaining = Math.max(0, 3 - (bargainAttempts[p.id] || 0));
+
       document.getElementById('bargainTitle').textContent = p.name;
-      document.getElementById('bargainListedPrice').textContent = `₹${p.price.toLocaleString('en-IN')}`;
+      document.getElementById('bargainListedPrice').textContent = `₹${currentBuildTotal.toLocaleString('en-IN')}`;
       document.getElementById('bargainAttemptsBadge').textContent = `${remaining} ${remaining === 1 ? 'attempt' : 'attempts'} left`;
       document.getElementById('bargainInput').value = '';
       document.getElementById('bargainInput').disabled = remaining === 0;
       document.getElementById('bargainSubmitBtn').disabled = remaining === 0;
 
-      const chips = [Math.round(p.price * 0.9), Math.round(p.price * 0.82), Math.round(p.price * 0.74)];
+      const chips = [Math.round(currentBuildTotal * 0.9), Math.round(currentBuildTotal * 0.8), Math.round(currentBuildTotal * 0.72)];
       document.getElementById('bargainChips').innerHTML = chips.map(val => `
-        <button type="button" onclick="document.getElementById('bargainInput').value=${val}" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-[#1b2640] hover:bg-[#fef3c7] dark:hover:bg-amber-500/20 border border-[#e2e8f0] dark:border-[#1e293b] text-xs font-bold text-[#0f172a] dark:text-slate-200">
+        <button type="button" onclick="document.getElementById('bargainInput').value=${val}" class="pill-emerald px-3 py-1 rounded-full text-xs font-bold">
           Try ₹${val}
         </button>
       `).join('');
@@ -2089,8 +2139,10 @@
       const offer = parseInt(document.getElementById('bargainInput').value, 10);
       if (isNaN(offer) || offer <= 0) return;
 
-      const floor = p.minBargainPrice;
-      const closeThreshold = Math.round(floor * 0.88);
+      const currentBuildTotal = activePdpProduct && activePdpProduct.id === p.id ? getCustomBuildPrice(p) : p.price;
+      const ratio = p.minBargainPrice / p.price;
+      const floor = Math.round(currentBuildTotal * ratio);
+      const closeThreshold = Math.round(floor * 0.85);
 
       bargainAttempts[p.id] = (bargainAttempts[p.id] || 0) + 1;
       const remaining = Math.max(0, 3 - bargainAttempts[p.id]);
@@ -2100,34 +2152,34 @@
       fb.classList.remove('hidden');
 
       if (offer >= floor) {
-        const finalPrice = Math.min(offer, p.price - 1);
+        const finalPrice = Math.min(offer, currentBuildTotal - 1);
         unlockedBargains[p.id] = finalPrice;
         localStorage.setItem('lf_bargains', JSON.stringify(unlockedBargains));
         renderCatalog();
         if (activePdpProduct && activePdpProduct.id === p.id) renderPdpBuilderUI();
-        fb.className = 'p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-300 dark:border-blue-500/40 text-xs space-y-2.5';
+        fb.className = 'p-3.5 rounded-xl bg-[#00ae42]/15 border border-[#00ae42]/40 text-xs space-y-2.5';
         fb.innerHTML = `
-          <p class="font-extrabold text-[#1d4ed8] dark:text-blue-300 text-sm">Deal Accepted! ₹${finalPrice.toLocaleString('en-IN')} Unlocked</p>
-          <button type="button" onclick="closeBargainModal(); openPdpModal('${p.id}');" class="w-full py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-[#2563eb] text-white font-bold text-xs">
+          <p class="font-extrabold text-[#059669] dark:text-[#4ade80] text-sm">Deal Accepted! ₹${finalPrice.toLocaleString('en-IN')} Unlocked</p>
+          <button type="button" onclick="closeBargainModal(); openPdpModal('${p.id}');" class="btn-emerald w-full py-2.5 rounded-xl font-bold text-xs">
             Customize &amp; Add at ₹${finalPrice.toLocaleString('en-IN')}
           </button>
         `;
         document.getElementById('bargainInput').disabled = true;
         document.getElementById('bargainSubmitBtn').disabled = true;
       } else if (offer >= closeThreshold) {
-        const counter = Math.min(p.price - 10, Math.round(floor * 1.04));
-        fb.className = 'p-3.5 rounded-xl bg-[#fef3c7]/80 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/40 text-xs space-y-2.5';
+        const counter = Math.min(currentBuildTotal - 10, Math.round(floor * 1.05));
+        fb.className = 'p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/40 text-xs space-y-2.5';
         fb.innerHTML = `
           <p class="font-bold text-[#b45309] dark:text-amber-300">Close! How about ₹${counter.toLocaleString('en-IN')}? Deal?</p>
-          <button type="button" onclick="acceptCounterOffer('${p.id}', ${counter})" class="w-full py-2 rounded-xl bg-[#d97706] hover:bg-amber-700 text-white font-bold text-xs">
+          <button type="button" onclick="acceptCounterOffer('${p.id}', ${counter})" class="w-full py-2 rounded-xl bg-[#d97706] hover:bg-amber-600 text-white font-bold text-xs">
             Accept Counter-Offer (₹${counter.toLocaleString('en-IN')})
           </button>
         `;
       } else {
-        fb.className = 'p-3.5 rounded-xl bg-slate-100 dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b] text-xs space-y-1';
+        fb.className = 'p-3.5 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs space-y-1';
         fb.innerHTML = remaining > 0
-          ? `<p class="font-bold text-[#0f172a] dark:text-white">Too low for our studio print cost.</p><p class="text-[#64748b]">Try a slightly higher offer — ${remaining} left.</p>`
-          : `<p class="font-bold text-[#0f172a] dark:text-white">No attempts left for this item.</p>`;
+          ? `<p class="font-bold text-[#111315] dark:text-white">Too low for our studio print cost.</p><p class="text-[#71717a]">Try a slightly higher offer — ${remaining} left.</p>`
+          : `<p class="font-bold text-[#111315] dark:text-white">No attempts left for this item.</p>`;
       }
 
       if (remaining === 0 && offer < floor) {
@@ -2142,7 +2194,7 @@
       closeBargainModal();
       renderCatalog();
       openPdpModal(productId);
-      showToast(`Bargain locked at ₹${counterPrice.toLocaleString('en-IN')}!`);
+      showToast(`Bargain price ₹${counterPrice.toLocaleString('en-IN')} unlocked!`);
     }
 
     // ==================== RAISE QUOTE MODAL ====================
@@ -2166,8 +2218,8 @@
 Project: ${document.getElementById('qProjectName').value.trim()}
 Client/Org: ${document.getElementById('qClientName').value.trim()}
 Phone/WhatsApp: ${document.getElementById('qPhone').value.trim()}
-Dimensions/Scale/Qty: ${document.getElementById('qSpec').value.trim()}
-Deadline: ${document.getElementById('qDate').value || 'Flexible'}
+Scale/Material/Qty: ${document.getElementById('qSpec').value.trim()}
+Timeline: ${document.getElementById('qDate').value || 'Flexible'}
 Notes: ${document.getElementById('qNotes').value.trim() || 'None'}`;
 
       document.getElementById('quoteSummaryText').textContent = lastQuoteSummary;
@@ -2198,8 +2250,7 @@ Notes: ${document.getElementById('qNotes').value.trim() || 'None'}`;
       if (!p || p.type !== 'shop') return;
       const specSummary = getCustomBuildSummary();
       const baseTotal = getCustomBuildPrice(p);
-      const bargained = unlockedBargains[p.id];
-      const effectivePrice = bargained ? Math.min(bargained + (baseTotal - p.price), baseTotal) : baseTotal;
+      const effectivePrice = unlockedBargains[p.id] || baseTotal;
       const cartKey = `${p.id}::${specSummary}`;
 
       const existing = cart.find(i => i.cartKey === cartKey);
@@ -2214,7 +2265,7 @@ Notes: ${document.getElementById('qNotes').value.trim() || 'None'}`;
           specSummary,
           price: effectivePrice,
           originalPrice: baseTotal,
-          isBargain: Boolean(bargained),
+          isBargain: Boolean(unlockedBargains[p.id]),
           isBulkSet: false,
           piecesPerSet: 1,
           qty: 1
@@ -2273,22 +2324,11 @@ Notes: ${document.getElementById('qNotes').value.trim() || 'None'}`;
       const totalQty = cart.reduce((s, i) => s + i.qty, 0);
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const totalSavings = cart.reduce((s, i) => s + Math.max(0, (i.originalPrice - i.price) * i.qty), 0);
-      const freeThreshold = 999;
-      const shipping = subtotal === 0 || subtotal >= freeThreshold ? 0 : 79;
-      const grandTotal = subtotal + shipping;
 
       document.getElementById('cartBadge').textContent = totalQty;
       document.getElementById('mobCartBadge').textContent = totalQty;
-      document.getElementById('cartShippingText').textContent = subtotal === 0 ? '—' : (shipping === 0 ? 'FREE' : `₹${shipping}`);
-      document.getElementById('cartSubtotal').textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
-      document.getElementById('checkoutTotal').textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
-
-      const shipBar = document.getElementById('freeShippingBar');
-      if (subtotal >= freeThreshold) {
-        shipBar.textContent = 'Unlocked: FREE Pan-India Shipping!';
-      } else {
-        shipBar.textContent = `Add ₹${(freeThreshold - subtotal).toLocaleString('en-IN')} more for Free Pan-India Shipping`;
-      }
+      document.getElementById('cartSubtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+      document.getElementById('checkoutTotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
 
       const savingsPill = document.getElementById('cartSavingsPill');
       if (totalSavings > 0) {
@@ -2300,7 +2340,7 @@ Notes: ${document.getElementById('qNotes').value.trim() || 'None'}`;
 
       if (cart.length === 0) {
         listEl.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-[#64748b] dark:text-slate-400 text-sm">
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-[#52525b] dark:text-[#a1a1aa] text-sm">
             <p class="font-bold">Your cart is empty</p>
             <p class="text-xs mt-1">Tap any product to build your custom 3D print.</p>
           </div>
@@ -2309,21 +2349,21 @@ Notes: ${document.getElementById('qNotes').value.trim() || 'None'}`;
       }
 
       listEl.innerHTML = cart.map(item => `
-        <div class="p-3 rounded-xl bg-[#f8fafc] dark:bg-[#1b2640] border border-[#e2e8f0] dark:border-[#1e293b] flex items-start justify-between gap-3">
+        <div class="p-3 rounded-xl bg-[#f4f4f5] dark:bg-[#232327] border border-[#e4e4e7] dark:border-[#2e2e34] flex items-start justify-between gap-3">
           <div class="min-w-0 space-y-0.5">
-            <p class="text-xs font-extrabold text-[#0f172a] dark:text-white truncate">${item.name}</p>
-            <p class="text-[10px] font-medium text-[#64748b] dark:text-slate-400 leading-snug">${item.specSummary}</p>
-            ${item.isBulkSet ? `<p class="text-[10px] font-bold text-[#d97706]">${item.qty} ${item.qty === 1 ? 'Set' : 'Sets'} (${item.qty * item.piecesPerSet} pcs)</p>` : ''}
+            <p class="text-xs font-extrabold text-[#111315] dark:text-white truncate">${item.name}</p>
+            <p class="text-[10px] font-medium text-[#52525b] dark:text-[#a1a1aa] leading-snug">${item.specSummary}</p>
+            ${item.isBulkSet ? `<p class="text-[10px] font-bold text-[#d97706] dark:text-[#f59e0b]">${item.qty} ${item.qty === 1 ? 'Set' : 'Sets'} (${item.qty * item.piecesPerSet} pcs)</p>` : ''}
             <div class="flex items-center gap-1.5 pt-0.5">
-              <span class="text-xs font-extrabold text-[#1d4ed8] dark:text-[#3b82f6]">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
-              ${item.isBargain ? `<span class="text-[10px] text-slate-400 line-through">₹${(item.originalPrice * item.qty).toLocaleString('en-IN')}</span><span class="text-[10px] font-bold text-[#d97706]">Bargain</span>` : ''}
+              <span class="text-xs font-extrabold text-[#059669] dark:text-[#00c853]">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+              ${item.isBargain ? `<span class="text-[10px] text-[#71717a] line-through">₹${(item.originalPrice * item.qty).toLocaleString('en-IN')}</span><span class="text-[10px] font-bold text-[#d97706] dark:text-[#f59e0b]">Bargain</span>` : ''}
             </div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="updateQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" class="w-6 h-6 rounded-md bg-white dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs font-bold">−</button>
+            <button onclick="updateQty('${item.cartKey.replace(/'/g, "\\'")}', -1)" class="w-6 h-6 rounded-md bg-white dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs font-bold">−</button>
             <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
-            <button type="button" onclick="updateQty('${item.cartKey.replace(/'/g, "\\'")}', 1)" class="w-6 h-6 rounded-md bg-white dark:bg-[#0b1120] border border-[#e2e8f0] dark:border-[#1e293b] text-xs font-bold">+</button>
-            <button type="button" onclick="removeFromCart('${item.cartKey.replace(/'/g, "\\'")}')" aria-label="Remove" class="ml-1 text-slate-400 hover:text-[#0f172a] dark:hover:text-white text-xs">✕</button>
+            <button onclick="updateQty('${item.cartKey.replace(/'/g, "\\'")}', 1)" class="w-6 h-6 rounded-md bg-white dark:bg-[#121214] border border-[#e4e4e7] dark:border-[#2e2e34] text-xs font-bold">+</button>
+            <button onclick="removeFromCart('${item.cartKey.replace(/'/g, "\\'")}')" aria-label="Remove" class="ml-1 text-[#71717a] hover:text-[#111315] dark:hover:text-white text-xs">✕</button>
           </div>
         </div>
       `).join('');
@@ -2340,12 +2380,12 @@ Notes: ${document.getElementById('qNotes').value.trim() || 'None'}`;
       const res = document.getElementById('pincodeResult');
       res.classList.remove('hidden');
       if (!/^[1-9][0-9]{5}$/.test(val)) {
-        res.className = 'text-[11px] font-semibold text-[#d97706]';
+        res.className = 'text-[11px] font-semibold text-[#d97706] dark:text-[#f59e0b]';
         res.textContent = 'Please enter a valid 6-digit Indian pincode.';
         return;
       }
       const prefix3 = parseInt(val.slice(0, 3), 10);
-      res.className = 'text-[11px] font-semibold text-[#1d4ed8] dark:text-[#3b82f6]';
+      res.className = 'text-[11px] font-semibold text-[#059669] dark:text-[#4ade80]';
       if (prefix3 >= 700 && prefix3 <= 743) {
         res.textContent = `Kolkata / West Bengal (${val}) — Express delivery in 2–3 business days.`;
       } else if (['1', '4', '5', '6'].includes(val[0])) {
@@ -2376,8 +2416,7 @@ Notes: ${document.getElementById('qNotes').value.trim() || 'None'}`;
     function confirmOrder(e) {
       e.preventDefault();
       const name = document.getElementById('chkName').value.trim();
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const total = subtotal + (subtotal >= 999 ? 0 : 79);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
       cart = [];
       saveAndRenderCart();
       e.target.reset();
